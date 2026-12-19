@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حياتك في آية — المشروع</title>
+<meta name="description" content="مشروع قناة «حياتك في آية»: فيديوهات قصيرة كل حلقة مبنية على آية.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .hero{background:var(--green);color:#fff;padding:52px 0 42px;text-align:center}
+  .hero h1{color:#fff;margin-bottom:.25em}
+  .hero p{color:#e7e2d3;max-width:600px;margin:0 auto}
+  .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;margin-top:-24px;position:relative}
+  .status{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed #eee7d6}
+  .status:last-child{border-bottom:0}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);margin-top:10px;flex:none}
+  .dot.done{background:#2f8f62}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../">بلال الغمري<span>.</span></a>
+    <nav class="site">
+      <a href="../takat/">تكات</a>
+      <a href="../cv/">CV</a>
+      <a href="./">حياتك في آية</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>حياتك في آية</h1>
+    <p>فيديوهات قصيرة، كل حلقة مبنية على آية: افتتاحية، سرد، موعظة، وكارت نهاية بالاسم واللوجو.</p>
+  </div>
+</section>
+
+<main class="wrap" style="padding-bottom:50px">
+  <div class="box">
+    <h2>حالة المشروع</h2>
+    <div class="status"><span class="dot done"></span><div><strong>اللوجو وشاشات النهاية</strong><br><span class="muted">اتعملوا بالاسم الصح «حياتك في آية» — نسخة كريمي ونسخة أخضر.</span></div></div>
+    <div class="status"><span class="dot"></span><div><strong>الحلقات</strong><br><span class="muted">ملفات الفيديو كبيرة ومش متخزنة في الريبو؛ الفولدر ده للمتابعة والملفات المساعدة (سكريبتات، صور، إعدادات).</span></div></div>
+
+    <h2 style="margin-top:26px">ملاحظات المشروع</h2>
+    <p class="muted">التفاصيل الكاملة في <code>hayatak-fi-aya/README.md</code> جوه الريبو.</p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">© <span id="y">2026</span> بلال الغمري</div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
