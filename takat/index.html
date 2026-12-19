@@ -6,6 +6,9 @@
 <title>منيو تكات</title>
 <meta name="description" content="منيو تكات: لحوم ودواجن بلدي متبلة مجمدة، الباك ٥٠٠ جم. اختار أصنافك والطلب على واتساب.">
 <meta name="theme-color" content="#123b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--green:#123b2e;--green2:#1d5442;--gold:#c9a24a;--gold2:#e8d9b0;--cream:#fbf6ea;--ink:#14231d;--muted:#6b7a72;--line:#e7ddc7}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -452,14 +455,18 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
   }
 
   dlBtn.addEventListener("click", function(){
-    var c = drawInvoice();
-    if (!c) return;
-    c.toBlob(function(blob){
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "takat-invoice-" + INV + ".png";
-      document.body.appendChild(a); a.click(); a.remove();
-    }, "image/png");
+    document.fonts.load("900 92px Cairo").catch(function(){}).then(function(){
+      return document.fonts.ready;
+    }).then(function(){
+      var c = drawInvoice();
+      if (!c) return;
+      c.toBlob(function(blob){
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "takat-invoice-" + INV + ".png";
+        document.body.appendChild(a); a.click(); a.remove();
+      }, "image/png");
+    });
   });
 
   render();
