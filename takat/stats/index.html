@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إحصائيات تكات</title>
+<style>
+:root{--wine:#720d13;--gold:#c9a24a;--cream:#fbf6ea;--ink:#14231d;--muted:#6b7a72;--line:#e7ddc7}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:"Cairo",Tahoma,Arial,sans-serif;line-height:1.7;min-height:100vh}
+header{background:var(--wine);text-align:center;padding:22px 0 18px;border-bottom:4px solid var(--gold)}
+header img{display:block;margin:0 auto 8px;width:76px;height:76px}
+header h1{color:#efe7d2;font-size:19px;margin:0;font-weight:700}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.row{display:flex;align-items:baseline;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.lbl{color:var(--muted);font-size:14px;font-weight:600}
+.val{font-size:26px;font-weight:800;color:var(--wine)}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:14px}
+button{display:block;width:100%;margin-top:14px;padding:12px;border:0;border-radius:12px;background:var(--wine);color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<header>
+  <img src="../assets/logo-original.jpg" alt="">
+  <h1>إحصائيات الزوار</h1>
+</header>
+<div class="wrap">
+  <div class="card">
+    <div class="row"><span class="lbl">عدد الزوار الكلي</span><span class="val" id="total">—</span></div>
+    <div class="row"><span class="lbl">زوار النهارده <span id="day" style="font-size:12px"></span></span><span class="val" id="today">—</span></div>
+  </div>
+  <button id="reload">تحديث الأرقام</button>
+  <div class="small">العدّاد بيحسب كل متصفح مرة واحدة · آخر تحديث: <span id="ts">—</span></div>
+</div>
+<script>
+(function(){
+  var NS="belalelghamry92-ops-takat", BASE="https://abacus.jasoncameron.dev/";
+  function today(){ try{ return new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).format(new Date()); }catch(e){ return new Date().toISOString().slice(0,10); } }
+  function get(name){
+    return fetch(BASE+"get/"+NS+"/"+name,{mode:"cors",cache:"no-store",credentials:"omit"})
+      .then(function(r){ return r.ok?r.json():null; }).then(function(j){ return j&&typeof j.value==="number"?j.value:null; }).catch(function(){ return null; });
+  }
+  function fmt(v){ return v===null?"—":String(v); }
+  function load(){
+    var btn=document.getElementById("reload"); btn.disabled=true;
+    var d=today();
+    document.getElementById("day").textContent="("+d+")";
+    Promise.all([get("visits"),get("visits-"+d)]).then(function(r){
+      document.getElementById("total").textContent=fmt(r[0]);
+      document.getElementById("today").textContent=fmt(r[1]);
+      var t=new Date();
+      document.getElementById("ts").textContent=new Intl.DateTimeFormat("ar-EG",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(t);
+      btn.disabled=false;
+    });
+  }
+  document.getElementById("reload").addEventListener("click",load);
+  load();
+})();
+</script>
+</body>
+</html>
