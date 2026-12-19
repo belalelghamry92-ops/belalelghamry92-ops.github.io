@@ -26,9 +26,8 @@
 | الملف | الصنف | المصدر |
 |---|---|---|
 | smoked-chicken.jpg | سموكد تشيكن | https://www.pexels.com/photo/close-up-shot-of-sliced-chicken-breast-6107757/ |
-| chicken-burger.jpg | برجر فراخ | https://www.pexels.com/photo/raw-meat-on-a-frying-pan-23359724/ |
+| chicken-burger.jpg | برجر فراخ | https://www.pexels.com/photo/close-up-shot-of-a-mouth-watering-chicken-burger-5474836/ |
 | beef-burger.jpg | برجر لحمة | https://www.pexels.com/photo/stack-of-beef-patties-3877668/ |
-| roast-beef.jpg | روزبيف متسوي | https://www.pexels.com/photo/delicious-sliced-roast-beef-with-gravy-29390884/ |
 | kofta-rice.jpg | كفتة رز | https://www.pexels.com/photo/delicious-turkish-kofte-with-rice-and-potatoes-37331151/ |
 
 ## 3) عدّاد الزيارات
@@ -36,5 +35,7 @@
 - مفتاح العدّاد: belalelghamry92-ops.github.io/takat
 - الزيادة: https://hits.sh/belalelghamry92-ops.github.io/takat.svg
 - قراءة الرقم: نفس الرابط، الرقم في title أو aria-label بالشكل hits: N
-- الصفحة بتعمل تحميل للصورة دي مرة واحدة كل فتحة، بحجم 1x1 وبره الشاشة، فمش ظاهرة للزائر.
+- الصفحة بتبعت طلب fetch صامت للرابط ده بعد ما الصفحة تخلص تحميل، من غير أي عنصر ظاهر ومن غير ما يأثر على الرسم.
 - ملاحظة: كل قراءة للرابط بتتعدّ كزيارة، فالرقم بيزيد 1 كل مرة حد يقرأه.
+
+ملاحظة: صورة roast-beef.jpg مش مستخدمة — صنف «روزبيف متسوي» اتشال من المنيو بتاريخ 19 ديسمبر 2026.
