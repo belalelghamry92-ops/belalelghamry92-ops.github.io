@@ -164,13 +164,8 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
       hintEl.textContent = "اختار صنف الأول عشان تطلب";
       return;
     }
-    var msg = "طلب من منيو تكات:
-" + lines.join("
-") +
-              "
-
-الإجمالي: " + total + " ج.م
-(كل صنف باك ٥٠٠ جم)";
+    var msg = "طلب من منيو تكات:\n" + lines.join("\n") +
+              "\n\nالإجمالي: " + total + " ج.م\n(كل صنف باك ٥٠٠ جم)";
     orderEl.classList.remove("off");
     orderEl.setAttribute("href", "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg));
     hintEl.textContent = "الطلب هيتفتح على واتساب برسالة جاهزة";
