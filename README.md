@@ -7,7 +7,7 @@
 | الفولدر | إيه فيه | اللينك |
 |---|---|---|
 | `takat/` | صفحة براند **تكات** والمنيو والأسعار | [/takat/](https://belalelghamry92-ops.github.io/takat/) |
-| `hayatak-fi-aya/` | مشروع قناة **«حياتك في آية»** | [/hayatak-fi-aya/](https://belalelghamry92-ops.github.io/hayatak-fi-aya/) |
+| `hayatak-fi-aya/` | مشروع قناة **«عيشها بآية»** | [/hayatak-fi-aya/](https://belalelghamry92-ops.github.io/hayatak-fi-aya/) |
 | `assets/` | ملف التنسيق المشترك `style.css` لكل الصفحات | — |
 
 ## إزاي يتفتح
