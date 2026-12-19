@@ -7,7 +7,6 @@
 | الفولدر | إيه فيه | اللينك |
 |---|---|---|
 | `takat/` | صفحة براند **تكات** والمنيو والأسعار | [/takat/](https://belalelghamry92-ops.github.io/takat/) |
-| `cv/` | **السيرة الذاتية** بالإنجليزي (قابلة للطباعة PDF) | [/cv/](https://belalelghamry92-ops.github.io/cv/) |
 | `hayatak-fi-aya/` | مشروع قناة **«حياتك في آية»** | [/hayatak-fi-aya/](https://belalelghamry92-ops.github.io/hayatak-fi-aya/) |
 | `assets/` | ملف التنسيق المشترك `style.css` لكل الصفحات | — |
 
