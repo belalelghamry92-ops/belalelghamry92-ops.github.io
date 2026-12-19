@@ -299,104 +299,135 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
   custEl.addEventListener("input", render);
 
   /* ===== invoice image (canvas) ===== */
+  function fitFont(x, text, maxW, size, weight){
+    var s = size;
+    do {
+      x.font = weight + " " + s + "px Cairo, Tahoma, Arial";
+      if (x.measureText(text).width <= maxW) return s;
+      s -= 1;
+    } while (s > 14);
+    return s;
+  }
+
   function drawInvoice(){
     var d = build();
     if (!d.count) return null;
     var name = (custEl.value || "").trim() || "عميل";
-    var W = 840, rowH = 74, headH = 330, footH = 250;
-    var H = headH + 64 + rowH * d.rows.length + footH;
+    var W = 840, scale = 2;
+    var tableTop = 380, headH = 56, rowH = 76;
+    var rowsEnd = tableTop + headH + rowH * d.rows.length;
+    var totals1 = rowsEnd + 70, totals2 = totals1 + 56;
+    var grandTop = totals2 + 50, grandH = 92;
+    var footerY = grandTop + grandH + 62;
+    var H = footerY + 54;
+
     var c = document.createElement("canvas");
-    var scale = 2;
     c.width = W * scale; c.height = H * scale;
     var x = c.getContext("2d");
     x.scale(scale, scale);
     x.direction = "rtl";
+    x.textBaseline = "alphabetic";
 
-    var GREEN = "#123b2e", GOLD = "#c9a24a", CREAM = "#fbf6ea", GOLD2 = "#e8d9b0";
+    var GREEN = "#123b2e", GOLD = "#c9a24a", CREAM = "#fbf6ea", GOLD2 = "#e8d9b0", INK = "#14231d";
+    var L = 60, R = W - 60;                 /* table edges */
+    var colNameRight = R - 14;               /* name right edge inside cell */
+    var colNameMax = 280;                    /* max name width */
+    var qtyCenter = 385, priceCenter = 180;
+    var sep1 = 470, sep2 = 300;              /* vertical separators */
 
+    /* background + frame */
     x.fillStyle = GREEN; x.fillRect(0, 0, W, H);
     x.fillStyle = CREAM; x.fillRect(18, 18, W - 36, H - 36);
     x.strokeStyle = GOLD; x.lineWidth = 2;
     x.strokeRect(34, 34, W - 68, H - 68);
 
+    /* brand */
     x.textAlign = "center";
     x.fillStyle = GREEN;
-    x.font = "900 96px Cairo, Tahoma, Arial";
+    x.font = "900 92px Cairo, Tahoma, Arial";
     x.fillText("تكات", W / 2, 150);
-
     x.fillStyle = GOLD;
-    x.font = "700 30px Cairo, Tahoma, Arial";
-    x.fillText("لحوم ودواجن بلدي متبلة مجمدة", W / 2, 205);
-
+    x.font = "700 28px Cairo, Tahoma, Arial";
+    x.fillText("لحوم ودواجن بلدي متبلة مجمدة", W / 2, 204);
     x.strokeStyle = GOLD; x.lineWidth = 2;
-    x.beginPath(); x.moveTo(120, 235); x.lineTo(W - 120, 235); x.stroke();
+    x.beginPath(); x.moveTo(120, 232); x.lineTo(W - 120, 232); x.stroke();
 
-    x.textAlign = "right";
-    x.fillStyle = GREEN;
-    x.font = "800 32px Cairo, Tahoma, Arial";
-    x.fillText("فاتورة رقم:", W - 60, 290);
-    x.direction = "ltr";
-    x.textAlign = "right";
-    x.fillText(INV, W - 60 - x.measureText("فاتورة رقم:").width - 14, 290);
-    x.direction = "rtl";
-    x.fillText("العميل: " + name, W - 60, 335);
+    /* invoice head */
+    x.textAlign = "right"; x.fillStyle = GREEN;
+    x.font = "800 30px Cairo, Tahoma, Arial";
+    var label = "فاتورة رقم:";
+    x.fillText(label, R, 288);
+    var labelW = x.measureText(label).width;
+    x.direction = "ltr"; x.textAlign = "left";
+    x.font = "800 30px Cairo, Tahoma, Arial";
+    x.fillText(INV, R - labelW - 12 - x.measureText(INV).width, 288);
+    x.direction = "rtl"; x.textAlign = "right";
+    x.font = "800 30px Cairo, Tahoma, Arial";
+    x.fillText("العميل: " + name, R, 336);
 
-    var top = 380, colName = W - 60, colQty = 420, colPrice = 250;
+    /* table header */
     x.fillStyle = GREEN;
-    x.fillRect(50, top, W - 100, 56);
+    x.fillRect(L, tableTop, R - L, headH);
     x.fillStyle = "#fff";
-    x.font = "800 26px Cairo, Tahoma, Arial";
+    x.font = "800 25px Cairo, Tahoma, Arial";
     x.textAlign = "center";
-    x.fillText("الصنف", (W - 100) / 2 + 50 + 60, top + 37);
-    x.fillText("الكمية", colQty, top + 37);
-    x.fillText("السعر", colPrice, top + 37);
+    x.fillText("الصنف", (sep1 + R) / 2, tableTop + 37);
+    x.fillText("الكمية", qtyCenter, tableTop + 37);
+    x.fillText("السعر", priceCenter, tableTop + 37);
 
-    var y = top + 56;
-    x.font = "700 26px Cairo, Tahoma, Arial";
+    /* rows */
+    var y = tableTop + headH;
+    x.strokeStyle = GOLD2; x.lineWidth = 2;
     d.rows.forEach(function(r){
-      x.strokeStyle = GOLD2; x.lineWidth = 2;
-      x.strokeRect(50, y, W - 100, rowH);
-      x.fillStyle = "#14231d";
-      x.textAlign = "right";
-      x.fillText(r.name, colName, y + 47);
-      x.textAlign = "center";
-      x.fillStyle = GREEN;
-      x.fillText(r.kg + " كجم", colQty, y + 47);
-      x.fillText(String(r.line), colPrice, y + 47);
+      x.strokeRect(L, y, R - L, rowH);
+      x.beginPath(); x.moveTo(sep1, y); x.lineTo(sep1, y + rowH); x.stroke();
+      x.beginPath(); x.moveTo(sep2, y); x.lineTo(sep2, y + rowH); x.stroke();
+
+      var size = fitFont(x, r.name, colNameMax, 25, "700");
+      x.font = "700 " + size + "px Cairo, Tahoma, Arial";
+      x.fillStyle = INK; x.textAlign = "right";
+      x.fillText(r.name, colNameRight, y + 47);
+
+      x.fillStyle = GREEN; x.textAlign = "center";
+      x.font = "700 25px Cairo, Tahoma, Arial";
+      x.fillText(r.kg + " كجم", qtyCenter, y + 47);
+      x.fillText(String(r.line), priceCenter, y + 47);
       y += rowH;
     });
 
-    y += 40;
-    x.textAlign = "right"; x.fillStyle = GREEN;
+    /* totals */
     x.font = "800 30px Cairo, Tahoma, Arial";
-    x.fillText("الإجمالي:", W - 60, y);
-    x.fillText("التوصيل:", W - 60, y + 52);
-    x.textAlign = "left";
-    x.fillText(ar(d.subtotal) + " ج.م", 60, y);
-    x.fillText(ar(DELIVERY) + " ج.م", 60, y + 52);
-
-    var gy = y + 82;
     x.fillStyle = GREEN;
-    var r2 = 18, gw = W - 120, gh = 92, gx = 60;
+    x.textAlign = "right";
+    x.fillText("الإجمالي:", R, totals1);
+    x.fillText("التوصيل:", R, totals2);
+    x.textAlign = "left";
+    x.fillText(ar(d.subtotal) + " ج.م", L, totals1);
+    x.fillText(ar(DELIVERY) + " ج.م", L, totals2);
+
+    /* grand total box */
+    var r2 = 18, gw = R - L, gx = L;
+    x.fillStyle = GREEN;
     x.beginPath();
-    x.moveTo(gx + r2, gy);
-    x.lineTo(gx + gw - r2, gy); x.quadraticCurveTo(gx + gw, gy, gx + gw, gy + r2);
-    x.lineTo(gx + gw, gy + gh - r2); x.quadraticCurveTo(gx + gw, gy + gh, gx + gw - r2, gy + gh);
-    x.lineTo(gx + r2, gy + gh); x.quadraticCurveTo(gx, gy + gh, gx, gy + gh - r2);
-    x.lineTo(gx, gy + r2); x.quadraticCurveTo(gx, gy, gx + r2, gy);
+    x.moveTo(gx + r2, grandTop);
+    x.lineTo(gx + gw - r2, grandTop); x.quadraticCurveTo(gx + gw, grandTop, gx + gw, grandTop + r2);
+    x.lineTo(gx + gw, grandTop + grandH - r2); x.quadraticCurveTo(gx + gw, grandTop + grandH, gx + gw - r2, grandTop + grandH);
+    x.lineTo(gx + r2, grandTop + grandH); x.quadraticCurveTo(gx, grandTop + grandH, gx, grandTop + grandH - r2);
+    x.lineTo(gx, grandTop + r2); x.quadraticCurveTo(gx, grandTop, gx + r2, grandTop);
     x.closePath(); x.fill();
 
     x.fillStyle = GOLD;
-    x.font = "900 34px Cairo, Tahoma, Arial";
+    x.font = "900 33px Cairo, Tahoma, Arial";
     x.textAlign = "center";
-    x.fillText("الإجمالي النهائي: " + ar(d.grand) + " ج.م", W / 2, gy + 60);
+    x.fillText("الإجمالي النهائي: " + ar(d.grand) + " ج.م", W / 2, grandTop + 60);
 
-    x.font = "600 22px Cairo, Tahoma, Arial";
+    /* footer */
+    x.font = "600 21px Cairo, Tahoma, Arial";
     x.fillStyle = "#6b5f42";
     x.textAlign = "right";
-    x.fillText("متاح الدفع بـ إنستا باي أو الدفع عند الاستلام", W - 60, gy + 140);
+    x.fillText("متاح الدفع بـ إنستا باي أو الدفع عند الاستلام", R, footerY);
     x.textAlign = "left";
-    x.fillText("رأيكم يهمنا", 60, gy + 140);
+    x.fillText("رأيكم يهمنا", L, footerY);
 
     return c;
   }
