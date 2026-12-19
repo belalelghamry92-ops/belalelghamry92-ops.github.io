@@ -24,10 +24,12 @@
 <meta name="twitter:title" content="منيو تكات">
 <meta name="twitter:description" content="لحوم ودواجن بلدي متبلة مجمدة — باك 500 جم، جاهزة على النار.">
 <meta name="twitter:image" content="https://belalelghamry92-ops.github.io/takat/og-v2.jpg">
+<link rel="preload" href="assets/fonts/reem-kufi-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Reem Kufi";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/reem-kufi-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 :root{--green:#123b2e;--green2:#1d5442;--gold:#c9a24a;--gold2:#e8d9b0;--cream:#fbf6ea;--ink:#14231d;--muted:#6b7a72;--line:#e7ddc7}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -37,7 +39,8 @@ header.top{background:#720d13;color:#fff;padding:26px 0 22px;text-align:center;b
 header.top .logo{font-size:40px;font-weight:900;letter-spacing:1px;color:var(--gold);line-height:1.1}
 header.top .logoimg{display:block;margin:0 auto 10px;width:92px;height:92px}
 @media(min-width:600px){header.top .logoimg{width:116px;height:116px}}
-header.top .slogan{color:#efe7d2;font-size:15px;margin-top:4px}
+header.top .slogan{color:#efe7d2;font-family:"Reem Kufi","Cairo",Tahoma,Arial,sans-serif;font-weight:700;font-size:22px;line-height:1.5;margin-top:6px;letter-spacing:0}
+@media(min-width:600px){header.top .slogan{font-size:24px}}
 header.top .sub{color:#e8cfc6;font-size:13px;margin-top:10px}
 .info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:16px 0 0;font-size:14px;color:#4f5f57}
 .info b{color:var(--green)}
