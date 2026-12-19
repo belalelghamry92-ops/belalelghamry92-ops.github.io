@@ -501,15 +501,15 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
 })();
 </script>
 <script>
-/* عداد زيارات صامت — hits.sh (مجاني، من غير حساب) */
+/* عداد زيارات صامت — hits.sh (مجاني، من غير حساب) — بيتنادى بعد تحميل الصفحة، من غير أي عنصر مرئي */
 (function(){
-  try{
-    var h=document.createElement("img");
-    h.src="https://hits.sh/belalelghamry92-ops.github.io/takat.svg";
-    h.alt=""; h.width=1; h.height=1; h.referrerPolicy="no-referrer";
-    h.style.cssText="position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
-    document.body.appendChild(h);
-  }catch(e){}
+  function ping(){
+    try{
+      fetch("https://hits.sh/belalelghamry92-ops.github.io/takat.svg",{mode:"no-cors",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
+    }catch(e){}
+  }
+  if(document.readyState==="complete"){ setTimeout(ping,1200); }
+  else { window.addEventListener("load",function(){ setTimeout(ping,1200); }); }
 })();
 </script>
 </body>
