@@ -30,13 +30,16 @@
 | beef-burger.jpg | برجر لحمة | https://www.pexels.com/photo/stack-of-beef-patties-3877668/ |
 | kofta-rice.jpg | كفتة رز | https://www.pexels.com/photo/delicious-turkish-kofte-with-rice-and-potatoes-37331151/ |
 
-## 3) عدّاد الزيارات
-- الخدمة: hits.sh — مجانية ومن غير حساب.
-- مفتاح العدّاد: belalelghamry92-ops.github.io/takat
-- الزيادة: https://hits.sh/belalelghamry92-ops.github.io/takat.svg
-- قراءة الرقم: نفس الرابط، الرقم في title أو aria-label بالشكل hits: N
-- الصفحة بتبعت طلب fetch صامت للرابط ده بعد ما الصفحة تخلص تحميل، من غير أي عنصر ظاهر ومن غير ما يأثر على الرسم.
-- ملاحظة: كل قراءة للرابط بتتعدّ كزيارة، فالرقم بيزيد 1 كل مرة حد يقرأه.
+## 3) عدّاد الزوار
+- الخدمة: Abacus — عدّاد مجاني من غير حساب ولا تسجيل (بديل CountAPI).
+- المفتاح: belalelghamry92-ops-takat / visits
+- الزيادة (مرة واحدة لكل متصفح): https://abacus.jasoncameron.dev/hit/belalelghamry92-ops-takat/visits
+- القراءة من غير زيادة: https://abacus.jasoncameron.dev/get/belalelghamry92-ops-takat/visits
+- عدّاد اليوم: مفتاح تاني باسم visits-YYYY-MM-DD (بتاريخ القاهرة).
+  - زيادة: https://abacus.jasoncameron.dev/hit/belalelghamry92-ops-takat/visits-YYYY-MM-DD
+  - قراءة: https://abacus.jasoncameron.dev/get/belalelghamry92-ops-takat/visits-YYYY-MM-DD
+- الصفحة بتحفظ علامة في localStorage باسم takat_visit_v1، فالزائر اللي يفتح عشر مرات بيتحسب مرة واحدة.
+- صفحة الإحصائيات: /takat/stats/ (مش مربوطة من المنيو، وnoindex) — بتقرأ بـ get بس، ففتحها مابيزوّدش الرقم.
 
 ملاحظة: صورة roast-beef.jpg مش مستخدمة — صنف «روزبيف متسوي» اتشال من المنيو بتاريخ 19 ديسمبر 2026.
 ملاحظة: ملف chicken-burger.jpg القديم (قطع فراخ في طاسة) مش مستخدم — الصفحة بتشاور على chicken-burger-v2.jpg.
