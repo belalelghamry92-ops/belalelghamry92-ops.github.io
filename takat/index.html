@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>منيو تكات</title>
-<meta name="description" content="منيو تكات: لحوم بلدي وفراخ متبلة ومجمدة، الباك ٥٠٠ جم، والطلب على واتساب.">
+<meta name="description" content="منيو تكات: لحوم بلدي وفراخ متبلة ومجمدة، الباك ٥٠٠ جم. اختار أصنافك والطلب على واتساب.">
 <meta name="theme-color" content="#123b2e">
 <style>
 :root{--green:#123b2e;--green2:#1d5442;--gold:#c9a24a;--gold2:#e8d9b0;--cream:#fbf6ea;--ink:#14231d;--muted:#6b7a72;--line:#e7ddc7}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{background:var(--cream);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;padding-bottom:86px}
+body{background:var(--cream);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;padding-bottom:132px}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 header.top{background:var(--green);color:#fff;padding:26px 0 22px;text-align:center;border-bottom:4px solid var(--gold)}
 header.top .logo{font-size:40px;font-weight:900;letter-spacing:1px;color:var(--gold);line-height:1.1}
@@ -20,12 +20,23 @@ header.top .sub{color:#bcd0c6;font-size:13px;margin-top:10px}
 .info b{color:var(--green)}
 h2.cat{display:flex;align-items:center;gap:10px;margin:26px 0 8px;font-size:20px;color:var(--green)}
 h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
-.item{display:flex;align-items:center;gap:10px;padding:14px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
-.item .nm{font-weight:700;font-size:16px;flex:1}
-.item .pr{font-weight:900;color:var(--green);font-size:17px;white-space:nowrap}
-.item .pr small{font-weight:600;color:var(--muted);font-size:12px}
-.cta{position:fixed;left:0;right:0;bottom:0;background:rgba(251,246,234,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-.cta a{display:flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#06301a;text-decoration:none;font-weight:900;font-size:17px;border-radius:14px;padding:15px;box-shadow:0 6px 16px rgba(37,211,102,.28)}
+.item{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;transition:border-color .15s,box-shadow .15s}
+.item.on{border-color:var(--green);box-shadow:0 4px 14px rgba(18,59,46,.10)}
+.item .meta{flex:1;min-width:0}
+.item .nm{display:block;font-weight:700;font-size:16px}
+.item .pu{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+.qty{display:flex;align-items:center;gap:6px;direction:ltr}
+.qty button{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--cream);color:var(--green);font-size:20px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.qty button.inc{background:var(--green);border-color:var(--green);color:#fff}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty .n{min-width:26px;text-align:center;font-weight:900;font-size:16px;color:var(--green)}
+.item .lt{display:block;font-size:12px;color:var(--green);font-weight:800;margin-top:2px;text-align:left;direction:ltr;min-height:0}
+.cta{position:fixed;left:0;right:0;bottom:0;background:rgba(251,246,234,.97);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:9}
+.cta .sum{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#4f5f57;margin-bottom:8px}
+.cta .sum b{color:var(--green);font-size:16px}
+.cta a{display:flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#06301a;text-decoration:none;font-weight:900;font-size:17px;border-radius:14px;padding:14px;box-shadow:0 6px 16px rgba(37,211,102,.28)}
+.cta a.off{background:#d9d5c6;color:#8a8f85;box-shadow:none;pointer-events:none}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:6px;min-height:16px}
 .foot{text-align:center;color:var(--muted);font-size:12px;padding:26px 0 10px}
 @media(min-width:600px){
   body{padding-bottom:20px}
@@ -48,29 +59,133 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
   </div>
 
   <h2 class="cat">لحوم بلدي</h2>
-  <div class="item"><span class="nm">إنتركوت متبل جاهز للشوي</span><span class="pr">330 <small>ج.م</small></span></div>
-  <div class="item"><span class="nm">شاورما لحم متبلة مع قطعة لية</span><span class="pr">330 <small>ج.م</small></span></div>
-  <div class="item"><span class="nm">روزبيف متسوي</span><span class="pr">330 <small>ج.م</small></span></div>
-  <div class="item"><span class="nm">كبدة</span><span class="pr">270 <small>ج.م</small></span></div>
-  <div class="item"><span class="nm">كفتة مدخنة</span><span class="pr">260 <small>ج.م</small></span></div>
-  <div class="item"><span class="nm">داوود باشا</span><span class="pr">260 <small>ج.م</small></span></div>
-  <div class="item"><span class="nm">خلطة حواوشي</span><span class="pr">260 <small>ج.م</small></span></div>
-  <div class="item"><span class="nm">كفتة رز</span><span class="pr">230 <small>ج.م</small></span></div>
-  <div class="item"><span class="nm">ممبار بلدي</span><span class="pr">210 <small>ج.م</small></span></div>
-  <div class="item"><span class="nm">شيش</span><span class="pr">190 <small>ج.م</small></span></div>
+  <div class="item" data-name="إنتركوت متبل جاهز للشوي" data-price="330">
+    <div class="meta"><span class="nm">إنتركوت متبل جاهز للشوي</span><span class="pu">330 ج.م / باك</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
+  </div>
+  <div class="item" data-name="شاورما لحم متبلة مع قطعة لية" data-price="330">
+    <div class="meta"><span class="nm">شاورما لحم متبلة مع قطعة لية</span><span class="pu">330 ج.م / باك</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
+  </div>
+  <div class="item" data-name="روزبيف متسوي" data-price="330">
+    <div class="meta"><span class="nm">روزبيف متسوي</span><span class="pu">330 ج.م / باك</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
+  </div>
+  <div class="item" data-name="كبدة" data-price="270">
+    <div class="meta"><span class="nm">كبدة</span><span class="pu">270 ج.م / باك</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
+  </div>
+  <div class="item" data-name="كفتة مدخنة" data-price="260">
+    <div class="meta"><span class="nm">كفتة مدخنة</span><span class="pu">260 ج.م / باك</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
+  </div>
+  <div class="item" data-name="داوود باشا" data-price="260">
+    <div class="meta"><span class="nm">داوود باشا</span><span class="pu">260 ج.م / باك</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
+  </div>
+  <div class="item" data-name="خلطة حواوشي" data-price="260">
+    <div class="meta"><span class="nm">خلطة حواوشي</span><span class="pu">260 ج.م / باك</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
+  </div>
+  <div class="item" data-name="كفتة رز" data-price="230">
+    <div class="meta"><span class="nm">كفتة رز</span><span class="pu">230 ج.م / باك</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
+  </div>
+  <div class="item" data-name="ممبار بلدي" data-price="210">
+    <div class="meta"><span class="nm">ممبار بلدي</span><span class="pu">210 ج.م / باك</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
+  </div>
+  <div class="item" data-name="شيش" data-price="190">
+    <div class="meta"><span class="nm">شيش</span><span class="pu">190 ج.م / باك</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
+  </div>
 
   <h2 class="cat">فراخ</h2>
-  <div class="item"><span class="nm">إسكالوب بانيه</span><span class="pr">300 <small>ج.م</small></span></div>
-  <div class="item"><span class="nm">كوردن بلو</span><span class="pr">250 <small>ج.م</small></span></div>
-  <div class="item"><span class="nm">شاورما / ستربس</span><span class="pr">220 <small>ج.م</small></span></div>
-  <div class="item"><span class="nm">فاهيتا</span><span class="pr">220 <small>ج.م</small></span></div>
-  <div class="item"><span class="nm">بانيه فراخ</span><span class="pr">200 <small>ج.م</small></span></div>
-
-  <div class="cta">
-    <a href="https://wa.me/201146668614">اطلب على واتساب · 01146668614</a>
+  <div class="item" data-name="إسكالوب بانيه" data-price="300">
+    <div class="meta"><span class="nm">إسكالوب بانيه</span><span class="pu">300 ج.م / باك</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
+  </div>
+  <div class="item" data-name="كوردن بلو" data-price="250">
+    <div class="meta"><span class="nm">كوردن بلو</span><span class="pu">250 ج.م / باك</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
+  </div>
+  <div class="item" data-name="شاورما / ستربس" data-price="220">
+    <div class="meta"><span class="nm">شاورما / ستربس</span><span class="pu">220 ج.م / باك</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
+  </div>
+  <div class="item" data-name="فاهيتا" data-price="220">
+    <div class="meta"><span class="nm">فاهيتا</span><span class="pu">220 ج.م / باك</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
+  </div>
+  <div class="item" data-name="بانيه فراخ" data-price="200">
+    <div class="meta"><span class="nm">بانيه فراخ</span><span class="pu">200 ج.م / باك</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
   </div>
 
   <div class="foot">تكات — أكل معمول بحب</div>
 </main>
+
+<div class="cta">
+  <div class="sum"><span>الأصناف: <b id="cnt">0</b></span><span>الإجمالي: <b id="tot">0</b> ج.م</span></div>
+  <a id="order" class="off" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+  <div class="hint" id="hint">اختار صنف الأول عشان تطلب</div>
+</div>
+
+<script>
+(function(){
+  var PHONE = "201146668614";           /* 01146668614 */
+  var items = [].slice.call(document.querySelectorAll(".item"));
+  var cntEl = document.getElementById("cnt");
+  var totEl = document.getElementById("tot");
+  var orderEl = document.getElementById("order");
+  var hintEl = document.getElementById("hint");
+  var state = items.map(function(){ return 0; });
+
+  function render(){
+    var count = 0, total = 0, lines = [];
+    items.forEach(function(el, i){
+      var q = state[i];
+      var price = parseInt(el.getAttribute("data-price"), 10);
+      var name = el.getAttribute("data-name");
+      el.classList.toggle("on", q > 0);
+      el.querySelector(".n").textContent = q;
+      el.querySelector(".dec").disabled = q === 0;
+      if (q > 0){
+        count += q;
+        total += price * q;
+        lines.push(name + " × " + q + " — " + (price * q) + " ج.م");
+      }
+    });
+    cntEl.textContent = count;
+    totEl.textContent = total;
+    if (count === 0){
+      orderEl.classList.add("off");
+      orderEl.setAttribute("href", "#");
+      hintEl.textContent = "اختار صنف الأول عشان تطلب";
+      return;
+    }
+    var msg = "طلب من منيو تكات:
+" + lines.join("
+") +
+              "
+
+الإجمالي: " + total + " ج.م
+(كل صنف باك ٥٠٠ جم)";
+    orderEl.classList.remove("off");
+    orderEl.setAttribute("href", "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg));
+    hintEl.textContent = "الطلب هيتفتح على واتساب برسالة جاهزة";
+  }
+
+  items.forEach(function(el){
+    el.querySelector(".pu").textContent = el.getAttribute("data-price") + " ج.م / باك";
+  });
+
+  items.forEach(function(el, i){
+    el.querySelector(".inc").addEventListener("click", function(){ state[i]++; render(); });
+    el.querySelector(".dec").addEventListener("click", function(){ if (state[i] > 0) state[i]--; render(); });
+  });
+  render();
+})();
+</script>
 </body>
 </html>
