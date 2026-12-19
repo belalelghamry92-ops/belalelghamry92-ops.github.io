@@ -21,7 +21,6 @@
 | fajita.jpg | فاهيتا | فاهيتا |
 | breaded-chicken.jpg | بانيه فراخ | بانيه متبل |
 
-أصناف من غير صورة لحد قرار أستاذ بلال: روزبيف متسوي، كفتة رز.
 
 ## ٢) صور من Pexels (رخصة مجانية، الاستخدام التجاري مسموح)
 | الملف | الصنف | المصدر |
@@ -29,3 +28,5 @@
 | smoked-chicken.jpg | سموكد تشيكن | https://www.pexels.com/photo/close-up-shot-of-sliced-chicken-breast-6107757/ |
 | chicken-burger.jpg | برجر فراخ | https://www.pexels.com/photo/raw-meat-on-a-frying-pan-23359724/ |
 | beef-burger.jpg | برجر لحمة | https://www.pexels.com/photo/stack-of-beef-patties-3877668/ |
+| roast-beef.jpg | روزبيف متسوي | https://www.pexels.com/photo/delicious-sliced-roast-beef-with-gravy-29390884/ |
+| kofta-rice.jpg | كفتة رز | https://www.pexels.com/photo/delicious-turkish-kofte-with-rice-and-potatoes-37331151/ |
