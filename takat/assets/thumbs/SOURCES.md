@@ -30,3 +30,11 @@
 | beef-burger.jpg | برجر لحمة | https://www.pexels.com/photo/stack-of-beef-patties-3877668/ |
 | roast-beef.jpg | روزبيف متسوي | https://www.pexels.com/photo/delicious-sliced-roast-beef-with-gravy-29390884/ |
 | kofta-rice.jpg | كفتة رز | https://www.pexels.com/photo/delicious-turkish-kofte-with-rice-and-potatoes-37331151/ |
+
+## 3) عدّاد الزيارات
+- الخدمة: hits.sh — مجانية ومن غير حساب.
+- مفتاح العدّاد: belalelghamry92-ops.github.io/takat
+- الزيادة: https://hits.sh/belalelghamry92-ops.github.io/takat.svg
+- قراءة الرقم: نفس الرابط، الرقم في title أو aria-label بالشكل hits: N
+- الصفحة بتعمل تحميل للصورة دي مرة واحدة كل فتحة، بحجم 1x1 وبره الشاشة، فمش ظاهرة للزائر.
+- ملاحظة: كل قراءة للرابط بتتعدّ كزيارة، فالرقم بيزيد 1 كل مرة حد يقرأه.
