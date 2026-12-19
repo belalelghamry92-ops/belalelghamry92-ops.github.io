@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>منيو تكات</title>
-<meta name="description" content="منيو تكات: لحوم بلدي وفراخ متبلة ومجمدة، الباك ٥٠٠ جم. اختار أصنافك والطلب على واتساب.">
+<meta name="description" content="منيو تكات: لحوم ودواجن بلدي متبلة مجمدة، الباك ٥٠٠ جم. اختار أصنافك والطلب على واتساب.">
 <meta name="theme-color" content="#123b2e">
 <style>
 :root{--green:#123b2e;--green2:#1d5442;--gold:#c9a24a;--gold2:#e8d9b0;--cream:#fbf6ea;--ink:#14231d;--muted:#6b7a72;--line:#e7ddc7}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{background:var(--cream);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;padding-bottom:132px}
+body{background:var(--cream);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;padding-bottom:190px}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 header.top{background:var(--green);color:#fff;padding:26px 0 22px;text-align:center;border-bottom:4px solid var(--gold)}
 header.top .logo{font-size:40px;font-weight:900;letter-spacing:1px;color:var(--gold);line-height:1.1}
 header.top .slogan{color:#efe7d2;font-size:15px;margin-top:4px}
 header.top .sub{color:#bcd0c6;font-size:13px;margin-top:10px}
-.info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:16px 0 6px;font-size:14px;color:#4f5f57}
+.info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:16px 0 0;font-size:14px;color:#4f5f57}
 .info b{color:var(--green)}
 .who{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0 0;display:flex;align-items:center;gap:10px}
 .who label{font-size:14px;font-weight:800;color:var(--green);white-space:nowrap}
@@ -34,14 +34,34 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
 .qty button.inc{background:var(--green);border-color:var(--green);color:#fff}
 .qty button:disabled{opacity:.35;cursor:default}
 .qty .n{min-width:26px;text-align:center;font-weight:900;font-size:16px;color:var(--green)}
-.item .lt{display:block;font-size:12px;color:var(--green);font-weight:800;margin-top:2px;text-align:left;direction:ltr;min-height:0}
-.cta{position:fixed;left:0;right:0;bottom:0;background:rgba(251,246,234,.97);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:9}
-.cta .sum{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#4f5f57;margin-bottom:8px}
-.cta .sum b{color:var(--green);font-size:16px}
-.cta .sum2{font-size:12px;color:#4f5f57;margin:-4px 0 8px;text-align:left;direction:ltr}
-.cta .sum2 b{color:var(--green);font-size:14px}
-.cta a{display:flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#06301a;text-decoration:none;font-weight:900;font-size:17px;border-radius:14px;padding:14px;box-shadow:0 6px 16px rgba(37,211,102,.28)}
-.cta a.off{background:#d9d5c6;color:#8a8f85;box-shadow:none;pointer-events:none}
+
+/* ===== invoice preview ===== */
+.inv{display:none;margin:26px 0 0}
+.inv.show{display:block}
+.inv .sheet{background:var(--cream);border:10px solid var(--green);border-radius:14px;padding:22px 18px 18px;box-shadow:0 14px 34px rgba(18,59,46,.16)}
+.inv .brand{text-align:center;color:var(--green);font-size:44px;font-weight:900;letter-spacing:2px;line-height:1}
+.inv .brand-sub{text-align:center;color:var(--gold);font-size:14px;font-weight:700;margin-top:6px}
+.inv .rule{height:1px;background:var(--gold);margin:14px 0 16px;opacity:.7}
+.inv .head{color:var(--green);font-weight:800;font-size:15px;line-height:2}
+.inv table{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:14px}
+.inv thead th{background:var(--green);color:#fff;font-weight:800;padding:9px 8px;border:1px solid var(--green);font-size:13px}
+.inv tbody td{border:1px solid var(--gold2);padding:9px 8px;color:var(--ink);background:#fffdf7}
+.inv tbody td.p{white-space:nowrap;font-weight:700;color:var(--green)}
+.inv .tot{display:flex;justify-content:space-between;font-size:15px;color:var(--green);font-weight:800;margin-top:10px}
+.inv .grand{margin-top:12px;background:var(--green);color:var(--gold);border-radius:12px;padding:12px;text-align:center;font-weight:900;font-size:17px}
+.inv .foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:11px;color:#6b5f42}
+.inv .invno{font-size:12px;color:var(--muted);margin-bottom:4px}
+
+/* ===== bottom bar ===== */
+.cta{position:fixed;left:0;right:0;bottom:0;background:rgba(251,246,234,.98);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:9}
+.cta .rows{display:flex;justify-content:space-between;font-size:13px;color:#4f5f57}
+.cta .rows b{color:var(--green);font-size:15px}
+.cta .rows .grand{color:var(--green);font-weight:900}
+.cta .btns{display:flex;gap:8px;margin-top:8px}
+.cta a.main{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#06301a;text-decoration:none;font-weight:900;font-size:16px;border-radius:14px;padding:13px;box-shadow:0 6px 16px rgba(37,211,102,.28)}
+.cta a.main.off{background:#d9d5c6;color:#8a8f85;box-shadow:none;pointer-events:none}
+.cta button.dl{flex:0 0 auto;background:#fff;border:1px solid var(--line);color:var(--green);font-family:inherit;font-weight:800;font-size:13px;border-radius:14px;padding:0 14px;cursor:pointer}
+.cta button.dl:disabled{opacity:.4;cursor:default}
 .hint{font-size:12px;color:var(--muted);text-align:center;margin-top:6px;min-height:16px}
 .foot{text-align:center;color:var(--muted);font-size:12px;padding:26px 0 10px}
 @media(min-width:600px){
@@ -55,7 +75,7 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
   <div class="wrap">
     <div class="logo">تكات</div>
     <div class="slogan">أكل معمول بحب</div>
-    <div class="sub">لحوم بلدي ١٠٠٪ وفراخ — متبلة ومجمدة، جاهزة على النار</div>
+    <div class="sub">لحوم ودواجن بلدي متبلة مجمدة — جاهزة على النار</div>
   </div>
 </header>
 
@@ -65,8 +85,8 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
   </div>
 
   <div class="who">
-    <label for="cust">اسمك</label>
-    <input id="cust" type="text" placeholder="اكتب اسمك هنا" autocomplete="name">
+    <label for="cust">اسم حضرتك</label>
+    <input id="cust" type="text" placeholder="اختياري — بيتكتب في الفاتورة" autocomplete="name">
   </div>
 
   <h2 class="cat">لحوم بلدي</h2>
@@ -133,13 +153,40 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
     <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
   </div>
 
+  <section class="inv" id="inv">
+    <div class="sheet">
+      <div class="brand">تكات</div>
+      <div class="brand-sub">لحوم ودواجن بلدي متبلة مجمدة</div>
+      <div class="rule"></div>
+      <div class="head">
+        <div>فاتورة رقم: <span id="invno">—</span></div>
+        <div>العميل: <span id="invname">—</span></div>
+      </div>
+      <table>
+        <thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th></tr></thead>
+        <tbody id="invrows"></tbody>
+      </table>
+      <div class="tot"><span>الإجمالي:</span><span id="invsub">٠ ج.م</span></div>
+      <div class="tot"><span>التوصيل:</span><span id="invdlv">٦٠ ج.م</span></div>
+      <div class="grand">الإجمالي النهائي: <span id="invgrand">٠ ج.م</span></div>
+      <div class="foot"><span>متاح الدفع بـ إنستا باي أو الدفع عند الاستلام</span><span>رأيكم يهمنا</span></div>
+    </div>
+  </section>
+
   <div class="foot">تكات — أكل معمول بحب</div>
 </main>
 
 <div class="cta">
-  <div class="sum"><span>الأصناف: <b id="cnt">0</b></span><span>الإجمالي: <b id="tot">0</b> ج.م</span></div>
-  <div class="sum2" id="sum2" hidden>+ التوصيل 60 ج.م = <b id="fin">0</b> ج.م</div>
-  <a id="order" class="off" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+  <div class="rows">
+    <span>الأصناف: <b id="cnt">0</b></span>
+    <span>الإجمالي: <b id="tot">0</b></span>
+    <span>توصيل: <b id="dlv">0</b></span>
+    <span class="grand">النهائي: <b id="fin">0</b> ج.م</span>
+  </div>
+  <div class="btns">
+    <a id="order" class="main off" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+    <button id="dl" class="dl" type="button" disabled>تحميل الفاتورة صورة</button>
+  </div>
   <div class="hint" id="hint">اختار صنف الأول عشان تطلب</div>
 </div>
 
@@ -150,61 +197,96 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
   var items = [].slice.call(document.querySelectorAll(".item"));
   var cntEl = document.getElementById("cnt");
   var totEl = document.getElementById("tot");
+  var dlvEl = document.getElementById("dlv");
   var finEl = document.getElementById("fin");
-  var sum2El = document.getElementById("sum2");
   var orderEl = document.getElementById("order");
+  var dlBtn = document.getElementById("dl");
   var hintEl = document.getElementById("hint");
   var custEl = document.getElementById("cust");
+  var invBox = document.getElementById("inv");
+  var invNoEl = document.getElementById("invno");
+  var invNameEl = document.getElementById("invname");
+  var invRowsEl = document.getElementById("invrows");
+  var invSubEl = document.getElementById("invsub");
+  var invDlvEl = document.getElementById("invdlv");
+  var invGrandEl = document.getElementById("invgrand");
   var state = items.map(function(){ return 0; });
+
+  var AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function invNumber(){
+    var d = new Date();
+    return String(d.getFullYear()).slice(2) + pad(d.getMonth()+1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes());
+  }
+  var INV = invNumber();
 
   items.forEach(function(el){
     el.querySelector(".pu").textContent = el.getAttribute("data-price") + " ج.م / باك";
   });
 
-  function render(){
-    var count = 0, subtotal = 0, lines = [];
+  function kgOf(q){ var kg = q * 0.5; return (kg % 1 === 0 ? String(kg) : kg.toFixed(1)); }
+
+  function build(){
+    var count = 0, subtotal = 0, rows = [];
     items.forEach(function(el, i){
       var q = state[i];
-      var price = parseInt(el.getAttribute("data-price"), 10);
-      var name = el.getAttribute("data-name");
       el.classList.toggle("on", q > 0);
       el.querySelector(".n").textContent = q;
       el.querySelector(".dec").disabled = (q === 0);
       if (q > 0){
+        var price = parseInt(el.getAttribute("data-price"), 10);
         count += q;
         subtotal += price * q;
-        lines.push("• " + name + " × " + q + " — " + (price * q) + " ج.م");
+        rows.push({ name: el.getAttribute("data-name"), kg: kgOf(q), line: price * q });
       }
     });
+    var grand = subtotal + (count > 0 ? DELIVERY : 0);
+    return { count: count, subtotal: subtotal, grand: grand, rows: rows };
+  }
 
-    cntEl.textContent = count;
-    totEl.textContent = subtotal;
-    var total = subtotal + (count > 0 ? DELIVERY : 0);
-    finEl.textContent = total;
-    sum2El.hidden = (count === 0);
+  function render(){
+    var d = build();
+    var name = (custEl.value || "").trim();
 
-    if (count === 0){
-      orderEl.classList.add("off");
-      orderEl.setAttribute("href", "#");
+    cntEl.textContent = d.count;
+    totEl.textContent = d.subtotal;
+    dlvEl.textContent = d.count ? DELIVERY : 0;
+    finEl.textContent = d.grand;
+
+    /* preview */
+    invBox.classList.toggle("show", d.count > 0);
+    invNoEl.textContent = INV;
+    invNameEl.textContent = name || "عميل";
+    invRowsEl.innerHTML = d.rows.map(function(r){
+      return '<tr><td>' + r.name + '</td><td class="p">' + r.kg + ' كجم</td><td class="p">' + r.line + ' ج.م</td></tr>';
+    }).join("");
+    invSubEl.textContent = ar(d.subtotal) + " ج.م";
+    invDlvEl.textContent = ar(DELIVERY) + " ج.م";
+    invGrandEl.textContent = ar(d.grand) + " ج.م";
+
+    dlBtn.disabled = (d.count === 0);
+
+    if (d.count === 0){
+      orderEl.classList.add("off"); orderEl.setAttribute("href", "#");
       hintEl.textContent = "اختار صنف الأول عشان تطلب";
       return;
     }
-    var cust = (custEl.value || "").trim();
-    if (!cust){
-      orderEl.classList.add("off");
-      orderEl.setAttribute("href", "#");
-      hintEl.textContent = "اكتب اسمك عشان الطلب يتبعت باسمك";
-      return;
-    }
-    var msg = "فاتورة تكات\n"
-      + "العميل: " + cust + "\n"
-      + "----------------\n"
-      + lines.join("\n") + "\n"
-      + "----------------\n"
-      + "الإجمالي: " + subtotal + " ج.م\n"
-      + "التوصيل: " + DELIVERY + " ج.م\n"
-      + "الإجمالي النهائي: " + total + " ج.م\n"
-      + "(كل صنف باك ٥٠٠ جم)";
+
+    var lines = d.rows.map(function(r){ return r.name + " — " + r.kg + " كجم — " + r.line + " ج.م"; });
+    var msg = "تكات\n"
+      + "لحوم ودواجن بلدي متبلة مجمدة\n\n"
+      + "فاتورة رقم: " + INV + "\n"
+      + "العميل: " + (name || "عميل") + "\n\n"
+      + "الصنف / الكمية / السعر\n"
+      + lines.join("\n") + "\n\n"
+      + "الإجمالي: " + ar(d.subtotal) + " ج.م\n"
+      + "التوصيل: " + ar(DELIVERY) + " ج.م\n"
+      + "الإجمالي النهائي: " + ar(d.grand) + " ج.م\n\n"
+      + "متاح الدفع بـ إنستا باي أو الدفع عند الاستلام\n"
+      + "رأيكم يهمنا";
+    window.__msg = msg;
+
     orderEl.classList.remove("off");
     orderEl.setAttribute("href", "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg));
     hintEl.textContent = "الطلب هيتفتح على واتساب برسالة جاهزة";
@@ -215,6 +297,117 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
     el.querySelector(".dec").addEventListener("click", function(){ if (state[i] > 0) state[i]--; render(); });
   });
   custEl.addEventListener("input", render);
+
+  /* ===== invoice image (canvas) ===== */
+  function drawInvoice(){
+    var d = build();
+    if (!d.count) return null;
+    var name = (custEl.value || "").trim() || "عميل";
+    var W = 840, rowH = 74, headH = 330, footH = 250;
+    var H = headH + 64 + rowH * d.rows.length + footH;
+    var c = document.createElement("canvas");
+    var scale = 2;
+    c.width = W * scale; c.height = H * scale;
+    var x = c.getContext("2d");
+    x.scale(scale, scale);
+    x.direction = "rtl";
+
+    var GREEN = "#123b2e", GOLD = "#c9a24a", CREAM = "#fbf6ea", GOLD2 = "#e8d9b0";
+
+    x.fillStyle = GREEN; x.fillRect(0, 0, W, H);
+    x.fillStyle = CREAM; x.fillRect(18, 18, W - 36, H - 36);
+    x.strokeStyle = GOLD; x.lineWidth = 2;
+    x.strokeRect(34, 34, W - 68, H - 68);
+
+    x.textAlign = "center";
+    x.fillStyle = GREEN;
+    x.font = "900 96px Cairo, Tahoma, Arial";
+    x.fillText("تكات", W / 2, 150);
+
+    x.fillStyle = GOLD;
+    x.font = "700 30px Cairo, Tahoma, Arial";
+    x.fillText("لحوم ودواجن بلدي متبلة مجمدة", W / 2, 205);
+
+    x.strokeStyle = GOLD; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(120, 235); x.lineTo(W - 120, 235); x.stroke();
+
+    x.textAlign = "right";
+    x.fillStyle = GREEN;
+    x.font = "800 32px Cairo, Tahoma, Arial";
+    x.fillText("فاتورة رقم: " + INV, W - 60, 290);
+    x.fillText("العميل: " + name, W - 60, 335);
+
+    var top = 380, colName = W - 60, colQty = 420, colPrice = 250;
+    x.fillStyle = GREEN;
+    x.fillRect(50, top, W - 100, 56);
+    x.fillStyle = "#fff";
+    x.font = "800 26px Cairo, Tahoma, Arial";
+    x.textAlign = "center";
+    x.fillText("الصنف", (W - 100) / 2 + 50 + 60, top + 37);
+    x.fillText("الكمية", colQty, top + 37);
+    x.fillText("السعر", colPrice, top + 37);
+
+    var y = top + 56;
+    x.font = "700 26px Cairo, Tahoma, Arial";
+    d.rows.forEach(function(r){
+      x.strokeStyle = GOLD2; x.lineWidth = 2;
+      x.strokeRect(50, y, W - 100, rowH);
+      x.fillStyle = "#14231d";
+      x.textAlign = "right";
+      x.fillText(r.name, colName, y + 47);
+      x.textAlign = "center";
+      x.fillStyle = GREEN;
+      x.fillText(r.kg + " كجم", colQty, y + 47);
+      x.fillText(String(r.line), colPrice, y + 47);
+      y += rowH;
+    });
+
+    y += 40;
+    x.textAlign = "right"; x.fillStyle = GREEN;
+    x.font = "800 30px Cairo, Tahoma, Arial";
+    x.fillText("الإجمالي:", W - 60, y);
+    x.fillText("التوصيل:", W - 60, y + 52);
+    x.textAlign = "left";
+    x.fillText(ar(d.subtotal) + " ج.م", 60, y);
+    x.fillText(ar(DELIVERY) + " ج.م", 60, y + 52);
+
+    var gy = y + 82;
+    x.fillStyle = GREEN;
+    var r2 = 18, gw = W - 120, gh = 92, gx = 60;
+    x.beginPath();
+    x.moveTo(gx + r2, gy);
+    x.lineTo(gx + gw - r2, gy); x.quadraticCurveTo(gx + gw, gy, gx + gw, gy + r2);
+    x.lineTo(gx + gw, gy + gh - r2); x.quadraticCurveTo(gx + gw, gy + gh, gx + gw - r2, gy + gh);
+    x.lineTo(gx + r2, gy + gh); x.quadraticCurveTo(gx, gy + gh, gx, gy + gh - r2);
+    x.lineTo(gx, gy + r2); x.quadraticCurveTo(gx, gy, gx + r2, gy);
+    x.closePath(); x.fill();
+
+    x.fillStyle = GOLD;
+    x.font = "900 34px Cairo, Tahoma, Arial";
+    x.textAlign = "center";
+    x.fillText("الإجمالي النهائي: " + ar(d.grand) + " ج.م", W / 2, gy + 60);
+
+    x.font = "600 22px Cairo, Tahoma, Arial";
+    x.fillStyle = "#6b5f42";
+    x.textAlign = "right";
+    x.fillText("متاح الدفع بـ إنستا باي أو الدفع عند الاستلام", W - 60, gy + 140);
+    x.textAlign = "left";
+    x.fillText("رأيكم يهمنا", 60, gy + 140);
+
+    return c;
+  }
+
+  dlBtn.addEventListener("click", function(){
+    var c = drawInvoice();
+    if (!c) return;
+    c.toBlob(function(blob){
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "takat-invoice-" + INV + ".png";
+      document.body.appendChild(a); a.click(); a.remove();
+    }, "image/png");
+  });
+
   render();
 })();
 </script>
