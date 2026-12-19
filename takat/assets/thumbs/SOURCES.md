@@ -17,7 +17,7 @@
 | shish.jpg | شيش | شيش طاووق |
 | escalope.jpg | إسكالوب بانيه | إسكالوب بانيه |
 | cordon-bleu.jpg | كوردن بلو | كوردن بلو |
-| strips.jpg | شاورما / ستربس | شاورما فراخ |
+| ~~strips.jpg~~ | (مش مستخدم — صورة مش واضحة) | شاورما / ستربس القديم |
 | fajita.jpg | فاهيتا | فاهيتا |
 | breaded-chicken.jpg | بانيه فراخ | بانيه متبل |
 
@@ -28,6 +28,8 @@
 | smoked-chicken.jpg | سموكد تشيكن | https://www.pexels.com/photo/close-up-shot-of-sliced-chicken-breast-6107757/ |
 | chicken-burger-v2.jpg | برجر فراخ | https://www.pexels.com/photo/close-up-shot-of-a-mouth-watering-chicken-burger-5474836/ |
 | beef-burger.jpg | برجر لحمة | https://www.pexels.com/photo/stack-of-beef-patties-3877668/ |
+| shawarma-chicken.jpg | شاورما فراخ | https://www.pexels.com/photo/raw-meat-lying-in-a-baking-tray-19981728/ |
+| strips-v2.jpg | ستربس | https://www.pexels.com/photo/brown-fried-dish-beside-tomato-on-brown-wooden-chopping-board-11118935/ |
 | kofta-rice.jpg | كفتة رز | https://www.pexels.com/photo/delicious-turkish-kofte-with-rice-and-potatoes-37331151/ |
 
 ## 3) عدّاد الزوار
@@ -43,3 +45,7 @@
 
 ملاحظة: صورة roast-beef.jpg مش مستخدمة — صنف «روزبيف متسوي» اتشال من المنيو بتاريخ 19 ديسمبر 2026.
 ملاحظة: ملف chicken-burger.jpg القديم (قطع فراخ في طاسة) مش مستخدم — الصفحة بتشاور على chicken-burger-v2.jpg.
+
+ملاحظة: صنف «شاورما / ستربس» (220 ج.م) اتقسم لصنفين بتاريخ 19 ديسمبر 2026:
+- «شاورما فراخ» — 220 ج.م / باك 500 جم → shawarma-chicken.jpg
+- «ستربس» — 220 ج.م / باك 500 جم → strips-v2.jpg
