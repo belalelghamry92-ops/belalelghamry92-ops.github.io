@@ -235,6 +235,7 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
 
   var AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  function arq(v){ return ar(String(v)).replace(".", "\u066B"); }
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   function invNumber(){
     var d = new Date();
@@ -243,7 +244,7 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
   var INV = invNumber();
 
   items.forEach(function(el){
-    el.querySelector(".pu").textContent = el.getAttribute("data-price") + " ج.م / " + (el.getAttribute("data-unit") || "باك ٥٠٠ جم");
+    el.querySelector(".pu").textContent = ar(el.getAttribute("data-price")) + " ج.م / " + (el.getAttribute("data-unit") || "باك ٥٠٠ جم");
   });
 
   function fmtKg(kg){ return (kg % 1 === 0 ? String(kg) : String(parseFloat(kg.toFixed(2)))); }
@@ -281,7 +282,7 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
     invNoEl.textContent = INV;
     invNameEl.textContent = name || "عميل";
     invRowsEl.innerHTML = d.rows.map(function(r){
-      return '<tr><td>' + r.name + '</td><td class="p">' + r.kg + ' كجم</td><td class="p">' + r.line + ' ج.م</td></tr>';
+      return '<tr><td>' + r.name + '</td><td class="p">' + arq(r.kg) + ' كجم</td><td class="p">' + ar(r.line) + ' ج.م</td></tr>';
     }).join("");
     invSubEl.textContent = ar(d.subtotal) + " ج.م";
     invDlvEl.textContent = ar(DELIVERY) + " ج.م";
@@ -295,7 +296,7 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
       return;
     }
 
-    var lines = d.rows.map(function(r){ return r.name + " — " + r.kg + " كجم — " + r.line + " ج.م"; });
+    var lines = d.rows.map(function(r){ return r.name + " — " + arq(r.kg) + " كجم — " + ar(r.line) + " ج.م"; });
     var msg = "تكات\n"
       + "لحوم ودواجن بلدي متبلة مجمدة\n\n"
       + "فاتورة رقم: " + INV + "\n"
@@ -412,8 +413,8 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
 
       x.fillStyle = GREEN; x.textAlign = "center";
       x.font = "700 25px Cairo, Tahoma, Arial";
-      x.fillText(r.kg + " كجم", qtyCenter, y + 47);
-      x.fillText(String(r.line), priceCenter, y + 47);
+      x.fillText(arq(r.kg) + " كجم", qtyCenter, y + 47);
+      x.fillText(ar(r.line), priceCenter, y + 47);
       y += rowH;
     });
 
@@ -423,9 +424,9 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
     x.textAlign = "right";
     x.fillText("الإجمالي:", R, totals1);
     x.fillText("التوصيل:", R, totals2);
-    x.textAlign = "left";
-    x.fillText(ar(d.subtotal) + " ج.م", L, totals1);
-    x.fillText(ar(DELIVERY) + " ج.م", L, totals2);
+    var valX = R - 250;
+    x.fillText(ar(d.subtotal) + " ج.م", valX, totals1);
+    x.fillText(ar(DELIVERY) + " ج.م", valX, totals2);
 
     /* grand total box */
     var r2 = 18, gw = R - L, gx = L;
