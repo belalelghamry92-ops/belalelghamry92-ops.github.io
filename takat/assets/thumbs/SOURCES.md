@@ -19,7 +19,7 @@
 | cordon-bleu.jpg | كوردن بلو | كوردن بلو |
 | ~~strips.jpg~~ | (مش مستخدم — صورة مش واضحة) | شاورما / ستربس القديم |
 | fajita.jpg | فاهيتا | فاهيتا |
-| breaded-chicken.jpg | بانيه فراخ | بانيه متبل |
+| ~~breaded-chicken.jpg~~ | غير مستخدم، استُبدل بصورة أرسلها أستاذ بلال | بانيه متبل |
 
 
 ## ٢) صور من Pexels (رخصة مجانية، الاستخدام التجاري مسموح)
@@ -33,7 +33,12 @@
 | ~~strips-v3.jpg~~ | (مش مستخدم — اتبدلت بناءً على طلب أستاذ بلال 20 ديسمبر 2026) | https://www.pexels.com/photo/close-up-of-raw-chicken-breasts-seasoned-ready-for-cooking-on-a-decorative-plate-13422436/ |
 | kofta-rice.jpg | كفتة رز | https://www.pexels.com/photo/delicious-turkish-kofte-with-rice-and-potatoes-37331151/ |
 
-## 3) عدّاد الزوار
+## 3) صورة أرسلها أستاذ بلال
+| الملف | الصنف | المصدر |
+|---|---|---|
+| baniyeh-farakh.jpg | بانيه فراخ | صورة أرسلها أستاذ بلال؛ قصّ مربّع وتحسين خفيف للإضاءة والتشبع |
+
+## 4) عدّاد الزوار
 - الخدمة: Abacus — عدّاد مجاني من غير حساب ولا تسجيل (بديل CountAPI).
 - المفتاح: belalelghamry92-ops-takat / visits
 - الزيادة (مرة واحدة لكل متصفح): https://abacus.jasoncameron.dev/hit/belalelghamry92-ops-takat/visits
