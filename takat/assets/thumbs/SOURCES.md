@@ -29,8 +29,8 @@
 | chicken-burger-v2.jpg | برجر فراخ | https://www.pexels.com/photo/close-up-shot-of-a-mouth-watering-chicken-burger-5474836/ |
 | beef-burger.jpg | برجر لحمة | https://www.pexels.com/photo/stack-of-beef-patties-3877668/ |
 | shawarma-chicken.jpg | شاورما فراخ | https://www.pexels.com/photo/raw-meat-lying-in-a-baking-tray-19981728/ |
-| ~~strips-v2.jpg~~ | (مش مستخدم — كانت مقرمشة/مقلية، اتشالت) | https://www.pexels.com/photo/brown-fried-dish-beside-tomato-on-brown-wooden-chopping-board-11118935/ |
-| strips-v3.jpg | ستربس (فراخ نيئة متبلة) | https://www.pexels.com/photo/close-up-of-raw-chicken-breasts-seasoned-ready-for-cooking-on-a-decorative-plate-13422436/ |
+| strips-v2.jpg | ستربس (مقلية/مقرمشة) | https://www.pexels.com/photo/brown-fried-dish-beside-tomato-on-brown-wooden-chopping-board-11118935/ |
+| ~~strips-v3.jpg~~ | (مش مستخدم — اتبدلت بناءً على طلب أستاذ بلال 20 ديسمبر 2026) | https://www.pexels.com/photo/close-up-of-raw-chicken-breasts-seasoned-ready-for-cooking-on-a-decorative-plate-13422436/ |
 | kofta-rice.jpg | كفتة رز | https://www.pexels.com/photo/delicious-turkish-kofte-with-rice-and-potatoes-37331151/ |
 
 ## 3) عدّاد الزوار
@@ -49,4 +49,4 @@
 
 ملاحظة: صنف «شاورما / ستربس» (220 ج.م) اتقسم لصنفين بتاريخ 19 ديسمبر 2026:
 - «شاورما فراخ» — 220 ج.م / باك 500 جم → shawarma-chicken.jpg
-- «ستربس» — 220 ج.م / باك 500 جم → strips-v3.jpg (صورة نيئة متبلة، بدّلت strips-v2 المقرمشة بناءً على طلب أستاذ بلال 19 ديسمبر 2026)
+- «ستربس» — 220 ج.م / باك 500 جم → strips-v2.jpg (صورة إصابع فراخ مقلية ومقرمشة، رجعت بناءً على طلب أستاذ بلال 20 ديسمبر 2026)
