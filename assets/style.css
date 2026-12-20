@@ -14,6 +14,10 @@ a{color:inherit}
 header.site{border-bottom:1px solid var(--line);background:#fff}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px}
 .brand{font-weight:800;letter-spacing:.2px;text-decoration:none}
+
+.brand.brand-logo{display:inline-flex;align-items:center;justify-content:center;flex:none;width:66px;height:54px;padding:2px;border:1px solid #e8dcc0;border-radius:14px;background:#f5ede0;line-height:0;overflow:hidden}
+.brand-logo img{display:block;width:60px;height:48px;object-fit:contain;border-radius:11px}
+@media(max-width:480px){.brand.brand-logo{width:58px;height:48px;border-radius:12px}.brand-logo img{width:52px;height:42px;border-radius:10px}}
 .brand span{color:var(--gold)}
 nav.site a{text-decoration:none;color:var(--muted);margin-inline-start:18px;font-size:15px}
 nav.site a:hover{color:var(--green)}
