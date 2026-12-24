@@ -48,6 +48,7 @@ header.top .sub{color:#e8cfc6;font-size:13px;margin-top:10px}
 .who label{font-size:14px;font-weight:800;color:var(--green);white-space:nowrap}
 .who input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;background:var(--cream);color:var(--ink)}
 .who input:focus{outline:2px solid var(--green2);outline-offset:1px}
+.who label .opt{font-weight:600;font-size:12px;color:var(--muted)}
 h2.cat{display:flex;align-items:center;gap:10px;margin:26px 0 8px;font-size:20px;color:var(--green)}
 h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
 .item{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;transition:border-color .15s,box-shadow .15s}
@@ -116,6 +117,10 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
   <div class="who">
     <label for="cust">اسم حضرتك</label>
     <input id="cust" type="text" placeholder="اختياري — بيتكتب في الفاتورة" autocomplete="name">
+  </div>
+  <div class="who">
+    <label for="addr">العنوان <span class="opt">(اختياري)</span></label>
+    <input id="addr" type="text" placeholder="المنطقة / الشارع — بيتكتب في الفاتورة" autocomplete="street-address">
   </div>
 
   <h2 class="cat">لحوم بلدي</h2>
@@ -214,6 +219,11 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
     <div class="meta"><span class="nm">برجر فراخ</span><span class="pu">210 ج.م / باك 500 جم</span></div>
     <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
   </div>
+  <div class="item" data-name="ناجتس" data-price="320" data-weight="0.5" data-unit="باك 500 جم">
+    <img class="th" src="assets/thumbs/nuggets.jpg" alt="" width="64" height="64">
+    <div class="meta"><span class="nm">ناجتس</span><span class="pu">320 ج.م / باك 500 جم</span></div>
+    <div class="qty"><button class="dec" aria-label="أقل">−</button><span class="n">0</span><button class="inc" aria-label="أكتر">+</button></div>
+  </div>
 
 
   <section class="inv" id="inv">
@@ -224,6 +234,7 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
       <div class="head">
         <div>فاتورة رقم: <span id="invno" dir="ltr" style="unicode-bidi:isolate;display:inline-block">—</span></div>
         <div>العميل: <span id="invname">—</span></div>
+        <div id="invaddrrow" hidden>العنوان: <span id="invaddr">—</span></div>
       </div>
       <table>
         <thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th></tr></thead>
@@ -267,6 +278,9 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
   var dlBtn = document.getElementById("dl");
   var hintEl = document.getElementById("hint");
   var custEl = document.getElementById("cust");
+  var addrEl = document.getElementById("addr");
+  var invAddrRow = document.getElementById("invaddrrow");
+  var invAddrEl = document.getElementById("invaddr");
   var invBox = document.getElementById("inv");
   var invNoEl = document.getElementById("invno");
   var invNameEl = document.getElementById("invname");
@@ -311,6 +325,7 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
   function render(){
     var d = build();
     var name = (custEl.value || "").trim();
+    var addr = (addrEl.value || "").trim();
 
     cntEl.textContent = d.count;
     totEl.textContent = d.subtotal;
@@ -321,6 +336,8 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
     invBox.classList.toggle("show", d.count > 0);
     invNoEl.textContent = INV;
     invNameEl.textContent = name || "عميل";
+    invAddrEl.textContent = addr || "—";
+    invAddrRow.hidden = !addr;
     invRowsEl.innerHTML = d.rows.map(function(r){
       return '<tr><td>' + r.name + '</td><td class="p">' + r.kg + ' كجم</td><td class="p">' + r.line + ' ج.م</td></tr>';
     }).join("");
@@ -340,7 +357,9 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
     var msg = "تكات\n"
       + "لحوم ودواجن بلدي متبلة مجمدة\n\n"
       + "فاتورة رقم: " + INV + "\n"
-      + "العميل: " + (name || "عميل") + "\n\n"
+      + "العميل: " + (name || "عميل") + "\n"
+      + (addr ? "العنوان: " + addr + "\n" : "")
+      + "\n"
       + "الصنف / الكمية / السعر\n"
       + lines.join("\n") + "\n\n"
       + "الإجمالي: " + d.subtotal + " ج.م\n"
@@ -360,6 +379,7 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
     el.querySelector(".dec").addEventListener("click", function(){ if (state[i] > 0) state[i]--; render(); });
   });
   custEl.addEventListener("input", render);
+  addrEl.addEventListener("input", render);
 
   /* ===== invoice image (canvas) ===== */
   function fitFont(x, text, maxW, size, weight){
@@ -376,8 +396,9 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
     var d = build();
     if (!d.count) return null;
     var name = (custEl.value || "").trim() || "عميل";
+    var addr = (addrEl.value || "").trim();
     var W = 840, scale = 2;
-    var tableTop = 380, headH = 56, rowH = 76;
+    var tableTop = addr ? 432 : 380, headH = 56, rowH = 76;
     var rowsEnd = tableTop + headH + rowH * d.rows.length;
     var totals1 = rowsEnd + 70, totals2 = totals1 + 56;
     var grandTop = totals2 + 50, grandH = 92;
@@ -427,6 +448,13 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
     x.direction = "rtl"; x.textAlign = "right";
     x.font = "800 30px Cairo, Tahoma, Arial";
     x.fillText("العميل: " + name, R, 336);
+    if (addr){
+      var addrText = "العنوان: " + addr;
+      var addrSize = fitFont(x, addrText, R - L, 26, "700");
+      x.font = "700 " + addrSize + "px Cairo, Tahoma, Arial";
+      x.fillStyle = INK; x.textAlign = "right";
+      x.fillText(addrText, R, 384);
+    }
 
     /* table header */
     x.fillStyle = GREEN;
@@ -539,3 +567,4 @@ h2.cat:after{content:"";flex:1;height:1px;background:var(--line)}
 </script>
 </body>
 </html>
+
