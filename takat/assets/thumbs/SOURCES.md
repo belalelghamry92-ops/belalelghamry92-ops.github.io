@@ -32,6 +32,7 @@
 | strips-v2.jpg | ستربس (مقلية/مقرمشة) | https://www.pexels.com/photo/brown-fried-dish-beside-tomato-on-brown-wooden-chopping-board-11118935/ |
 | ~~strips-v3.jpg~~ | (مش مستخدم — اتبدلت بناءً على طلب أستاذ بلال 20 ديسمبر 2026) | https://www.pexels.com/photo/close-up-of-raw-chicken-breasts-seasoned-ready-for-cooking-on-a-decorative-plate-13422436/ |
 | kofta-rice.jpg | كفتة رز | https://www.pexels.com/photo/delicious-turkish-kofte-with-rice-and-potatoes-37331151/ |
+| roast-beef.jpg | ربع روز بيف | https://www.pexels.com/photo/delicious-sliced-roast-beef-with-gravy-29390884/ |
 
 ## 3) صورة أرسلها أستاذ بلال
 | الملف | الصنف | المصدر |
@@ -49,7 +50,7 @@
 - الصفحة بتحفظ علامة في localStorage باسم takat_visit_v1، فالزائر اللي يفتح عشر مرات بيتحسب مرة واحدة.
 - صفحة الإحصائيات: /takat/stats/ (مش مربوطة من المنيو، وnoindex) — بتقرأ بـ get بس، ففتحها مابيزوّدش الرقم.
 
-ملاحظة: صورة roast-beef.jpg مش مستخدمة — صنف «روزبيف متسوي» اتشال من المنيو بتاريخ 19 ديسمبر 2026.
+ملاحظة: صورة roast-beef.jpg، التي كانت مستخدمة لصنف روزبيف متسوي، أُعيد استخدامها لصنف «ربع روز بيف».
 ملاحظة: ملف chicken-burger.jpg القديم (قطع فراخ في طاسة) مش مستخدم — الصفحة بتشاور على chicken-burger-v2.jpg.
 
 ملاحظة: صنف «شاورما / ستربس» (220 ج.م) اتقسم لصنفين بتاريخ 19 ديسمبر 2026:
