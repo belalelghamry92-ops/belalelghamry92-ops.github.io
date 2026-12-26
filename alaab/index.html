@@ -40,6 +40,10 @@ button{font-family:inherit;cursor:pointer}
 .pill{border:0;border-radius:99px;padding:12px 24px;font-size:1.05rem;font-weight:800;background:var(--ink);color:var(--bg)}
 .counter{font-weight:800;font-size:1.1rem;margin:6px 0}
 .big{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid var(--sun);margin-bottom:4px}
+.items{font-size:2rem;line-height:1.35;margin:6px 0;min-height:2.2em}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.num{aspect-ratio:1/1;border:0;border-radius:18px;background:var(--face);font-size:2.2rem;font-weight:800;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.num.right{background:var(--sun)}
 </style>
 </head>
 <body>
@@ -51,6 +55,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="menu hidden" id="menu">
       <button class="gbtn rose" id="ga">💞 أمال وبلال<small>لعبة الكروت</small></button>
       <button class="gbtn" id="ge">🦁 حسام لوحده<small>لعبة سهلة لـ٤ سنين</small></button>
+      <button class="gbtn" id="gf">🐰 مني لوحدها<small>عدّ وحلّ — لـ٦ سنين</small></button>
       <button class="gbtn" id="gb">🃏 حسام ومني<small>لعبة الكروت</small></button>
       <button class="gbtn" id="gc">🔑 افتحوا الباب<small>لعبة تعاون… كلوا مع بعض</small></button>
       <button class="gbtn" id="gd">🐾 مين صوته كده؟<small>اسمعوا واختاروا الحيوان</small></button>
@@ -82,6 +87,16 @@ button{font-family:inherit;cursor:pointer}
     <div class="bar"><button class="pill" id="re">من جديد</button><button class="pill" id="be">رجوع</button></div>
   </section>
 
+  <section id="sf" class="hidden">
+    <img class="big" id="mpic" alt="مني">
+    <h2>مني لوحدها — عدّ وحلّ</h2>
+    <div class="counter" id="cf">نجوم: ٠</div>
+    <div class="items" id="if"></div>
+    <div class="msg" id="mf"></div>
+    <div class="nums" id="grf"></div>
+    <div class="bar"><button class="pill" id="rf">من جديد</button><button class="pill" id="bf">رجوع</button></div>
+  </section>
+
   <section id="sc" class="hidden">
     <h2>افتحوا الباب</h2>
     <div class="sub">لاقوا ٣ مفاتيح مع بعض 🔑</div>
@@ -109,7 +124,7 @@ function playSeq(keys){if(!keys.length)return;play(keys[0]);if(keys.length>1&&cu
 function hush(){try{if(cur){cur.onended=null;cur.pause();cur.currentTime=0}}catch(e){}}
 function tone(n){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function show(id){['home','sa','sb','sc','sd','se'].forEach(s=>$(s).classList.toggle('hidden',s!==id))}
+function show(id){['home','sa','sb','sc','sd','se','sf'].forEach(s=>$(s).classList.toggle('hidden',s!==id))}
 function toAr(n){return ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'][n]||n}
 function celebrate(winKey){
   playSeq([winKey,'jingle']);
@@ -272,14 +287,54 @@ function nextSolo(){
   setTimeout(()=>play(voices[s1target]),800);
 }
 
+
+/* ===== solo Mona (age 6): count ===== */
+let s2n,s2score,s2lock,s2ans;
+const things=['🍎','🍌','⭐','🎈','🐤','🍓'];
+function startMona(){
+  hush();s2n=0;s2score=0;s2lock=false;
+  $('cf').textContent='نجوم: ٠';
+  setTimeout(()=>playSeq(['c04','a10']),200);
+  setTimeout(nextMona,2200);
+}
+function nextMona(){
+  if(s2n>=10){
+    $('if').textContent='';$('grf').innerHTML='';
+    $('mf').textContent='🎉 برافو يا مني! خلصتي اللعبة';
+    playSeq(['f04','jingle']);return
+  }
+  const count=2+Math.floor(Math.random()*7);
+  const it=things[Math.floor(Math.random()*things.length)];
+  $('if').textContent=it.repeat(count);
+  $('mf').textContent='فيه كام '+it+'؟';
+  const opts=new Set([count]);
+  while(opts.size<3){const d=Math.max(1,Math.min(9,count+Math.floor(Math.random()*5)-2));opts.add(d)}
+  $('grf').innerHTML='';
+  shuffle([...opts]).forEach(v=>{
+    const b=document.createElement('button');b.className='num';b.textContent=toAr(v);
+    b.onclick=()=>{
+      if(s2lock)return;
+      if(v===count){
+        s2lock=true;b.classList.add('right');tone([784,1047]);play('c05');
+        s2score++;$('cf').textContent='نجوم: '+toAr(s2score);
+        s2n++;setTimeout(()=>{s2lock=false;nextMona()},1100)
+      }else{
+        tone([300,220]);play('c06');b.style.opacity=.35;setTimeout(()=>b.style.opacity=1,700)
+      }
+    };
+    $('grf').appendChild(b)})
+}
+
 /* ===== nav ===== */
 $('begin').onclick=()=>{$('begin').classList.add('hidden');$('menu').classList.remove('hidden');playSeq(['c01','c08'])};
 $('ga').onclick=()=>{show('sa');memA()};
 $('ge').onclick=()=>{show('se');$('hpic').src=AV.h;startSolo()};
+$('gf').onclick=()=>{show('sf');$('mpic').src=AV.m;startMona()};
 $('gb').onclick=()=>{show('sb');memB()};
 $('gc').onclick=()=>{show('sc');start2()};
 $('gd').onclick=()=>{show('sd');start3()};
-$('ba').onclick=$('bb').onclick=$('bc').onclick=$('bd').onclick=$('be').onclick=()=>{hush();show('home')};
+$('ba').onclick=$('bb').onclick=$('bc').onclick=$('bd').onclick=$('be').onclick=$('bf').onclick=()=>{hush();show('home')};
+$('rf').onclick=startMona;
 $('re').onclick=startSolo;
 $('rc').onclick=start2;
 $('rd').onclick=start3;
