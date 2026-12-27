@@ -166,32 +166,32 @@ const LADDERS = {
   basic: {
     name: 'سلّم Basic',
     levels: [
-      { n:1, name:'أساسي',     info:'خانات ١ | صفوف ٣ | بدون قواعد', types:[{k:'as', rows:[3,4], digits:[1], cap:9}] },
-      { n:2, name:'ابتدائي أ', info:'خانات ١ | صفوف ٤ | وكمان خانات ٢ في صفين', types:[{k:'as', rows:[4,5], digits:[1]}, {k:'as', rows:[2,3], digits:[2]}] },
-      { n:3, name:'ابتدائي ب', info:'خانات ٢ | صفوف ٥ | وكمان ٣ خانات', types:[{k:'as', rows:[5], digits:[2]}, {k:'as', rows:[2,3], digits:[3]}] },
-      { n:4, name:'متوسط أ',   info:'خانات ٢ | صفوف ٦ | وكمان ضرب', types:[{k:'as', rows:[6], digits:[2]}, {k:'as', rows:[4], digits:[3]}, {k:'mul', a:[2], b:[1]}] },
-      { n:5, name:'متوسط ب',   info:'خانات ٢ | صفوف ٨ إلى ١٠ | قسمة', types:[{k:'as', rows:[8,10], digits:[2]}, {k:'as', rows:[4,5], digits:[4]}, {k:'div', q:[2,3], d:[1]}] },
-      { n:6, name:'أعلى أ',    info:'خانات ٣ | صفوف ١٢ | ٥ خانات | ضرب وقسمة', types:[{k:'as', rows:[12], digits:[2,3]}, {k:'as', rows:[5], digits:[5]}, {k:'mul', a:[3], b:[1]}, {k:'div', q:[3,4], d:[2]}] },
-      { n:7, name:'أعلى ب',    info:'خانات ٣ | صفوف ١٥ | ٥ خانات | ضرب ٣ في ٢', types:[{k:'as', rows:[15], digits:[2,3]}, {k:'as', rows:[7,8], digits:[5]}, {k:'mul', a:[3], b:[2]}, {k:'dec', rows:[3]}] },
-      { n:8, name:'متقدم',     info:'خانات ٤ | صفوف ١٥ | ٥ خانات | أعشار', types:[{k:'as', rows:[15], digits:[3,4]}, {k:'as', rows:[8,9], digits:[4,5]}, {k:'mul', a:[3], b:[2]}, {k:'div', q:[4,5], d:[2]}] },
-      { n:9, name:'جراند',     info:'ضرب ٣ في ٣ | قسمة على ٣ | أعشار', types:[{k:'mul', a:[3], b:[3]}, {k:'div', q:[4,5], d:[3]}, {k:'dec', rows:[4]}] }
+      { n:1, name:'أساسي',     info:'خانات: <bdi>1</bdi> · صفوف: <bdi>3</bdi> · بدون قواعد', types:[{k:'as', rows:[3,4], digits:[1], cap:9}] },
+      { n:2, name:'ابتدائي أ', info:'خانات: <bdi>1</bdi> · صفوف: <bdi>4</bdi> · وكمان خانات <bdi>2</bdi>', types:[{k:'as', rows:[4,5], digits:[1]}, {k:'as', rows:[2,3], digits:[2]}] },
+      { n:3, name:'ابتدائي ب', info:'خانات: <bdi>2</bdi> · صفوف: <bdi>5</bdi> · وكمان خانات <bdi>3</bdi>', types:[{k:'as', rows:[5], digits:[2]}, {k:'as', rows:[2,3], digits:[3]}] },
+      { n:4, name:'متوسط أ',   info:'خانات: <bdi>2</bdi> · صفوف: <bdi>6</bdi> · وكمان ضرب', types:[{k:'as', rows:[6], digits:[2]}, {k:'as', rows:[4], digits:[3]}, {k:'mul', a:[2], b:[1]}] },
+      { n:5, name:'متوسط ب',   info:'خانات: <bdi>2</bdi> · صفوف: <bdi>8–10</bdi> · قسمة', types:[{k:'as', rows:[8,10], digits:[2]}, {k:'as', rows:[4,5], digits:[4]}, {k:'div', q:[2,3], d:[1]}] },
+      { n:6, name:'أعلى أ',    info:'خانات: <bdi>3</bdi> · صفوف: <bdi>12</bdi> · وكمان خانات <bdi>5</bdi> · ضرب وقسمة', types:[{k:'as', rows:[12], digits:[2,3]}, {k:'as', rows:[5], digits:[5]}, {k:'mul', a:[3], b:[1]}, {k:'div', q:[3,4], d:[2]}] },
+      { n:7, name:'أعلى ب',    info:'خانات: <bdi>3</bdi> · صفوف: <bdi>15</bdi> · وكمان خانات <bdi>5</bdi> · ضرب <bdi>3×2</bdi>', types:[{k:'as', rows:[15], digits:[2,3]}, {k:'as', rows:[7,8], digits:[5]}, {k:'mul', a:[3], b:[2]}, {k:'dec', rows:[3]}] },
+      { n:8, name:'متقدم',     info:'خانات: <bdi>4</bdi> · صفوف: <bdi>15</bdi> · وكمان خانات <bdi>5</bdi> · أعشار', types:[{k:'as', rows:[15], digits:[3,4]}, {k:'as', rows:[8,9], digits:[4,5]}, {k:'mul', a:[3], b:[2]}, {k:'div', q:[4,5], d:[2]}] },
+      { n:9, name:'جراند',     info:'ضرب <bdi>3×3</bdi> · قسمة على <bdi>3</bdi> · أعشار', types:[{k:'mul', a:[3], b:[3]}, {k:'div', q:[4,5], d:[3]}, {k:'dec', rows:[4]}] }
     ]
   },
   kg: {
     name: 'سلّم KG',
     levels: [
-      { n:1,  name:'KG ١',  info:'أرقام من ١ لـ٥ | صفوف ٢ إلى ٣', types:[{k:'as', rows:[2,3], digits:[1], cap:9}] },
-      { n:2,  name:'KG ٢',  info:'أرقام من ١ لـ٩ | صفوف ٣ إلى ٤', types:[{k:'as', rows:[3,4], digits:[1], cap:9}] },
-      { n:3,  name:'KG ٣',  info:'خانات ١ | صفوف ٤ إلى ٥ | الأصدقاء الصغار', types:[{k:'as', rows:[4,5], digits:[1]}] },
-      { n:4,  name:'KG ٤',  info:'خانات ١ | صفوف ٥ | وكمان خانات ٢ في صفين', types:[{k:'as', rows:[5], digits:[1]}, {k:'as', rows:[2], digits:[2]}] },
-      { n:5,  name:'KG ٥',  info:'خانات ٢ | صفوف ٢ إلى ٣', types:[{k:'as', rows:[2,3], digits:[2]}] },
-      { n:6,  name:'KG ٦',  info:'خانات ٢ | صفوف ٣ إلى ٤', types:[{k:'as', rows:[3,4], digits:[2]}] },
-      { n:7,  name:'KG ٧',  info:'خانات ٢ | صفوف ٤ إلى ٥', types:[{k:'as', rows:[4,5], digits:[2]}] },
-      { n:8,  name:'KG ٨',  info:'خانات ٢ | صفوف ٥ | وكمان ٣ خانات في صفين', types:[{k:'as', rows:[5], digits:[2]}, {k:'as', rows:[2], digits:[3]}] },
-      { n:9,  name:'KG ٩',  info:'خانات ٣ | صفوف ٢ إلى ٣', types:[{k:'as', rows:[2,3], digits:[3]}] },
-      { n:10, name:'KG ١٠', info:'خانات ٣ | صفوف ٣ إلى ٤', types:[{k:'as', rows:[3,4], digits:[3]}] },
-      { n:11, name:'KG ١١', info:'ضرب | خانات ٢ في ١', types:[{k:'mul', a:[2], b:[1]}] },
-      { n:12, name:'KG ١٢', info:'قسمة | خانات ٢ على ١', types:[{k:'div', q:[2], d:[1]}] }
+      { n:1,  name:'KG 1',  info:'أرقام من <bdi>1</bdi> لـ<bdi>5</bdi> · صفوف: <bdi>2–3</bdi>', types:[{k:'as', rows:[2,3], digits:[1], cap:9}] },
+      { n:2,  name:'KG 2',  info:'أرقام من <bdi>1</bdi> لـ<bdi>9</bdi> · صفوف: <bdi>3–4</bdi>', types:[{k:'as', rows:[3,4], digits:[1], cap:9}] },
+      { n:3,  name:'KG 3',  info:'خانات: <bdi>1</bdi> · صفوف: <bdi>4–5</bdi> · الأصدقاء الصغار', types:[{k:'as', rows:[4,5], digits:[1]}] },
+      { n:4,  name:'KG 4',  info:'خانات: <bdi>1</bdi> · صفوف: <bdi>5</bdi> · وكمان خانات <bdi>2</bdi>', types:[{k:'as', rows:[5], digits:[1]}, {k:'as', rows:[2], digits:[2]}] },
+      { n:5,  name:'KG 5',  info:'خانات: <bdi>2</bdi> · صفوف: <bdi>2–3</bdi>', types:[{k:'as', rows:[2,3], digits:[2]}] },
+      { n:6,  name:'KG 6',  info:'خانات: <bdi>2</bdi> · صفوف: <bdi>3–4</bdi>', types:[{k:'as', rows:[3,4], digits:[2]}] },
+      { n:7,  name:'KG 7',  info:'خانات: <bdi>2</bdi> · صفوف: <bdi>4–5</bdi>', types:[{k:'as', rows:[4,5], digits:[2]}] },
+      { n:8,  name:'KG 8',  info:'خانات: <bdi>2</bdi> · صفوف: <bdi>5</bdi> · وكمان خانات <bdi>3</bdi>', types:[{k:'as', rows:[5], digits:[2]}, {k:'as', rows:[2], digits:[3]}] },
+      { n:9,  name:'KG 9',  info:'خانات: <bdi>3</bdi> · صفوف: <bdi>2–3</bdi>', types:[{k:'as', rows:[2,3], digits:[3]}] },
+      { n:10, name:'KG 10', info:'خانات: <bdi>3</bdi> · صفوف: <bdi>3–4</bdi>', types:[{k:'as', rows:[3,4], digits:[3]}] },
+      { n:11, name:'KG 11', info:'ضرب خانات <bdi>2</bdi> في <bdi>1</bdi>', types:[{k:'mul', a:[2], b:[1]}] },
+      { n:12, name:'KG 12', info:'قسمة خانات <bdi>2</bdi> على <bdi>1</bdi>', types:[{k:'div', q:[2], d:[1]}] }
     ]
   }
 };
@@ -260,8 +260,7 @@ function makeQuestion(levelN, typeIdx) {
 }
 
 function fmt(v) { return Number.isInteger(v) ? String(v) : v.toFixed(1); }
-const ARD = '٠١٢٣٤٥٦٧٨٩';
-function toAr(v) { return String(v).replace(/[0-9]/g, d => ARD[+d]).replace(/\./g, '٫'); }
+function toAr(v) { return String(v); }
 
 function buildOptions(q) {
   const ans = q.answer, dec = q.kind === 'dec';
@@ -305,22 +304,22 @@ function bkey(n) { return S.ladder + ':' + n; }
 
 function renderHome() {
   const L = lvl(curLevel());
-  $('homeLvl').textContent = 'المستوى ' + toAr(curLevel()) + ' — ' + L.name;
+  $('homeLvl').innerHTML = 'المستوى <bdi>' + curLevel() + '</bdi> — <bdi>' + L.name + '</bdi>';
   const b = S.best[bkey(curLevel())];
-  const ladder = curLadder().name.replace('سلّم ', 'سلّم ');
-  $('homeStars').textContent = (b ? ('أحسن نتيجة: ' + toAr(b.correct) + ' من ١٠ ' + starStr(b.stars)) : 'لسه مفيش نتيجة') + '  |  ' + ladder;
+  const ladder = curLadder().name;
+  $('homeStars').textContent = (b ? ('أحسن نتيجة: ' + b.correct + ' من 10 ' + starStr(b.stars)) : 'لسه مفيش نتيجة') + '  |  ' + ladder;
 }
 
 function renderMap() {
-  $('mapNote').textContent = curLadder().name + ' | كل مستوى فيه ١٠ أسئلة، و٨ صح أو أكتر يفتح اللي بعده';
+  $('mapNote').innerHTML = curLadder().name + ' | كل مستوى فيه <bdi>10</bdi> أسئلة، و<bdi>8</bdi> صح أو أكتر يفتح اللي بعده';
   const box = $('mapList'); box.innerHTML = '';
   curLadder().levels.forEach(L => {
     const locked = L.n > S.unlocked[S.ladder];
     const b = S.best[bkey(L.n)];
     const el = document.createElement('button');
     el.className = 'lvl' + (locked ? ' locked' : '') + (L.n === curLevel() ? ' cur' : '');
-    el.innerHTML = '<span class="num">' + toAr(L.n) + '</span>' +
-      '<span class="t">المستوى ' + toAr(L.n) + ' — ' + L.name + '<small>' + L.info + '</small></span>' +
+    el.innerHTML = '<span class="num">' + L.n + '</span>' +
+      '<span class="t">المستوى <bdi>' + L.n + '</bdi> — <bdi>' + L.name + '</bdi><small>' + L.info + '</small></span>' +
       '<span class="st">' + (b ? starStr(b.stars) : (locked ? '🔒' : '')) + '</span>';
     el.disabled = locked;
     el.onclick = () => { S.lv[S.ladder] = L.n; save(); renderHome(); startRound(L.n); };
@@ -337,7 +336,7 @@ function startRound(level) {
   const mode = R ? R.mode : 'normal', speed = R ? R.speed : 'mid';
   R = { level: lv, mode, speed, qs: [], i: 0, correct: 0, answered: false, log: [], token: Math.random() };
   for (let i = 0; i < 10; i++) R.qs.push(makeQuestion(lv, i));
-  $('pLvl').textContent = 'المستوى ' + toAr(lv) + ' — ' + lvl(lv).name;
+  $('pLvl').innerHTML = 'المستوى <bdi>' + lv + '</bdi> — <bdi>' + lvl(lv).name + '</bdi>';
   show('play'); renderMode(); renderQuestion();
 }
 function renderMode() {
@@ -359,7 +358,7 @@ function sumHTML(q) {
 function renderQuestion() {
   const q = R.qs[R.i];
   R.answered = false;
-  $('pProg').textContent = 'سؤال ' + toAr(R.i + 1) + ' من ١٠';
+  $('pProg').textContent = 'سؤال ' + (R.i + 1) + ' من 10';
   $('pmsg').textContent = '';
   const box = $('qbox'), opts = $('opts');
   opts.innerHTML = '';
@@ -434,9 +433,9 @@ function finishRound() {
     S.unlocked[S.ladder] = R.level + 1; opened = true;
   }
   save();
-  $('endTitle').textContent = 'خلصنا المستوى ' + toAr(R.level) + '!';
+  $('endTitle').innerHTML = 'خلصنا المستوى <bdi>' + R.level + '</bdi>!';
   $('endStars').textContent = starStr(stars);
-  $('endMsg').textContent = 'صح ' + toAr(c) + ' من ١٠' + (opened ? ' — المستوى اللي بعده اتفتح 🎉' : '');
+  $('endMsg').textContent = 'صح ' + c + ' من 10' + (opened ? ' — المستوى اللي بعده اتفتح 🎉' : '');
   show('end');
   say(opened ? 'unlocked' : (c >= 7 ? 'levelDone' : 'takeTime'));
   renderHome();
@@ -455,7 +454,7 @@ function renderParent() {
   const row = $('prow'); row.innerHTML = '';
   curLadder().levels.forEach(L => {
     const b = document.createElement('button');
-    b.textContent = toAr(L.n);
+    b.textContent = String(L.n);
     b.className = L.n === curLevel() ? 'cur' : '';
     b.onclick = () => {
       S.lv[S.ladder] = L.n;
@@ -465,7 +464,7 @@ function renderParent() {
     row.appendChild(b);
   });
   $('plist').innerHTML = curLadder().levels.map(L =>
-    '<b>المستوى ' + toAr(L.n) + ' — ' + L.name + (L.n === curLevel() ? ' ← الحالي' : '') + '</b>' + L.info
+    '<b>المستوى <bdi>' + L.n + '</bdi> — <bdi>' + L.name + '</bdi>' + (L.n === curLevel() ? ' ← الحالي' : '') + '</b>' + L.info
   ).join('');
 }
 
