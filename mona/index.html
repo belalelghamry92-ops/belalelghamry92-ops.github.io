@@ -6,15 +6,14 @@
 <title>لعبة منى — يوسي ماث</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1f8a5b">
-<meta name="app-build" content="v14">
+<meta name="app-build" content="v15">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="لعبة منى">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#dff3e4;--ink:#153d2b;--card:#1f8a5b;--face:#fff;--sun:#ffc43d;--rose:#b0306b;--soft:#eaf7ee}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f241a;--ink:#e6f6ea;--card:#2a9d6a;--face:#f4fbf6;--soft:#153024}}
+:root{color-scheme:light;color-scheme:light only;--bg:#dff3e4;--ink:#153d2b;--onface:#153d2b;--card:#1f8a5b;--face:#fff;--sun:#ffc43d;--rose:#b0306b;--soft:#eaf7ee}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Baloo Bhaijaan 2','Noto Kufi Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;-webkit-tap-highlight-color:transparent;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 main{max-width:440px;margin:auto;padding:12px}
@@ -32,7 +31,7 @@ button{font-family:inherit;cursor:pointer}
 .lvlcard .big{font-size:1.35rem;font-weight:800}
 .lvlcard .sm{font-size:.95rem;opacity:.8;font-weight:800;margin-top:2px}
 .map{display:grid;gap:9px}
-.lvl{display:flex;align-items:center;gap:10px;border:0;border-radius:16px;padding:11px 12px;background:var(--face);box-shadow:0 3px 0 rgba(0,0,0,.10);text-align:right;color:var(--ink);width:100%}
+.lvl{display:flex;align-items:center;gap:10px;border:0;border-radius:16px;padding:11px 12px;background:var(--face);box-shadow:0 3px 0 rgba(0,0,0,.10);text-align:right;color:var(--onface);width:100%}
 .lvl .num{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:var(--card);color:#fff;display:grid;place-items:center;font-size:1.2rem;font-weight:800}
 .lvl .t{flex:1;font-weight:800;font-size:1.02rem;line-height:1.25}
 .lvl .t small{display:block;font-weight:500;opacity:.7;font-size:.82rem;margin-top:2px}
@@ -50,24 +49,24 @@ button{font-family:inherit;cursor:pointer}
 .flash.gapdot{opacity:.28}
 .speednote{font-size:.85rem;opacity:.8;font-weight:800;margin:2px 0 6px;line-height:1.5}
 .qbox{min-height:210px;display:grid;place-items:center;background:var(--face);border-radius:22px;margin:10px 0;padding:14px 10px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
-.sum{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;font-weight:800;font-size:2rem;line-height:1.4}
+.sum{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;font-weight:800;font-size:2rem;line-height:1.4;color:var(--onface)}
 .sum .r{display:flex;justify-content:flex-end;gap:10px}
 .sum .op{width:1.1em;text-align:center;opacity:.8}
-.sum .line{border-top:3px solid var(--ink);margin:4px 0 4px auto;width:70%;opacity:.5}
-.flash{font-size:4rem;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;animation:pop .16s ease-out}
+.sum .line{border-top:3px solid var(--onface);margin:4px 0 4px auto;width:70%;opacity:.5}
+.flash{font-size:4rem;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;color:var(--onface);animation:pop .16s ease-out}
 .flash small{display:block;font-size:1rem;opacity:.55;direction:rtl;unicode-bidi:isolate}
 @keyframes pop{from{transform:scale(.75);opacity:.25}to{transform:scale(1);opacity:1}}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-.opt{aspect-ratio:2.2/1;border:0;border-radius:18px;background:var(--face);font-size:1.9rem;font-weight:800;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.12);font-variant-numeric:tabular-nums;direction:ltr}
+.opt{aspect-ratio:2.2/1;border:0;border-radius:18px;background:var(--face);font-size:1.9rem;font-weight:800;color:var(--onface);box-shadow:0 3px 0 rgba(0,0,0,.12);font-variant-numeric:tabular-nums;direction:ltr}
 .opt.right{background:var(--sun)}
 .opt.wrong{background:#f3b8b8}
 .msg{min-height:2.4em;margin:8px 0;font-size:1.15rem;font-weight:800;display:grid;place-items:center}
 .stars{font-size:2.4rem;letter-spacing:6px;margin:6px 0}
 .note{font-size:.9rem;opacity:.78;font-weight:800;line-height:1.55;margin:8px 0}
-.plist{text-align:right;background:var(--face);border-radius:16px;padding:10px 14px;margin:10px 0;font-size:.9rem;line-height:1.6}
+.plist{text-align:right;background:var(--face);border-radius:16px;padding:10px 14px;margin:10px 0;font-size:.9rem;line-height:1.6;color:var(--onface)}
 .plist b{display:block;margin-top:7px}
 .prow{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:8px 0}
-.prow button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;background:var(--face);color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.1);font-size:1rem}
+.prow button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;background:var(--face);color:var(--onface);box-shadow:0 2px 0 rgba(0,0,0,.1);font-size:1rem}
 .prow button.cur{background:var(--card);color:#fff}
 .prow.wide button{flex:1;font-size:.95rem}
 footer{opacity:.55;font-size:.78rem;font-weight:800;margin:16px 0 8px;line-height:1.5}
