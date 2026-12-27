@@ -1,0 +1,20 @@
+{
+  "id": "/takat-app/",
+  "name": "تكات — منيو وأوردر",
+  "short_name": "تكات",
+  "description": "منيو تكات: لحوم ودواجن بلدي متبلة مجمدة، باك 500 جم. اختار أصنافك واطلب على واتساب، والمنيو شغال بدون نت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf6ea",
+  "theme_color": "#720d13",
+  "categories": ["food", "shopping"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
