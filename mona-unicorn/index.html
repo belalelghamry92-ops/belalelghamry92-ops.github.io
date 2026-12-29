@@ -136,7 +136,7 @@
     <div class="card">
       <h2>أوبس! اتخبطنا</h2>
       <div class="uniBig"><img src="icon.svg" alt="يونيكورن"></div>
-      <p class="sub">تعالي نجرّب تاني يا منى</p>
+      <p class="sub">تعالي نجرّبها تاني يا منى</p>
       <button id="retryBtn" class="bigBtn violet">نجرّب تاني</button>
     </div>
   </section>
@@ -778,7 +778,7 @@ function completeLevel(){
   const lp = game.levelPrizes;
   game.total.star += lp.star; game.total.gem += lp.gem; game.total.heart += lp.heart;
   if(game.level >= MAX_LEVEL){ showWin(); return; }
-  el.lsTitle.textContent = 'خلّصتي المرحلة ' + game.level + '!';
+  el.lsTitle.textContent = 'خلّصتي المرحلة ' + game.level;
   const praises = ['شاطرة يا منى!','برافو يا منى!','حلو أوي يا منى!','إيه الجمال ده يا منى!','منى بطلة!'];
   el.lsPraise.textContent = pick(praises);
   el.lsEmoji.innerHTML = STAR_BIG;
