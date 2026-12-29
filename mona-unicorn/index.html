@@ -111,33 +111,33 @@
     <div class="card">
       <div class="uniBig"><img src="icon.svg" alt="يونيكورن"></div>
       <h1>منى واليونيكورن</h1>
-      <p class="sub">اقفزي باليونيكورن واجمعي النجوم والجواهر والقلوب<br>خمس مراحل، كل مرحلة أصعب من اللي قبلها</p>
+      <p class="sub">اركبي اليونيكورن واجمعي النجوم والجواهر والقلوب<br>خمس مراحل، وكل مرحلة أصعب من اللي قبلها</p>
       <button id="startBtn" class="bigBtn">يلا نبدأ</button>
-      <p class="hint">دوسي على الشاشة عشان تقفزي — ودوسي تاني في الهوا للقفزة العالية</p>
+      <p class="hint">دوسي على الشاشة عشان تقفزي — ودوسي تاني وإنتي في الهوا عشان تقفزي أعلى</p>
     </div>
   </section>
 
   <section id="levelScreen" class="screen hidden">
     <div class="card">
-      <h2 id="lsTitle">المرحلة خلصت</h2>
+      <h2 id="lsTitle">خلّصتي المرحلة!</h2>
       <div class="uniBig" id="lsEmoji"><svg viewBox="0 0 24 24"><path d="M12 2.2l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6L12 17.1 6 20.3l1.3-6.6L2.4 9.1l6.7-.8z" fill="#ffd23f" stroke="#ffb300" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
       <p class="sub" id="lsPraise">شاطرة يا منى!</p>
       <div class="rowPrizes">
-        <div class="prz"><i><svg viewBox="0 0 24 24"><path d="M12 2.2l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6L12 17.1 6 20.3l1.3-6.6L2.4 9.1l6.7-.8z" fill="#ffd23f" stroke="#ffb300" stroke-width="1.3" stroke-linejoin="round"/></svg></i><b id="lsStar">0</b><small>نجوم</small></div>
-        <div class="prz"><i><svg viewBox="0 0 24 24"><path d="M12 2.4l7 6.2-7 13-7-13z" fill="#4fd8ff" stroke="#2196c9" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 2.4l3.3 6.2H8.7z" fill="#bdf0ff"/></svg></i><b id="lsGem">0</b><small>جواهر</small></div>
-        <div class="prz"><i><svg viewBox="0 0 24 24"><path d="M12 21.2s-8.2-5.2-8.2-11A4.7 4.7 0 0112 7.2a4.7 4.7 0 018.2 3c0 5.8-8.2 11-8.2 11z" fill="#ff6fae" stroke="#e0367d" stroke-width="1.2" stroke-linejoin="round"/></svg></i><b id="lsHeart">0</b><small>قلوب</small></div>
+        <div class="prz"><i><svg viewBox="0 0 24 24"><path d="M12 2.2l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6L12 17.1 6 20.3l1.3-6.6L2.4 9.1l6.7-.8z" fill="#ffd23f" stroke="#ffb300" stroke-width="1.3" stroke-linejoin="round"/></svg></i><b id="lsStar">0</b><small id="lsStarLbl">نجوم</small></div>
+        <div class="prz"><i><svg viewBox="0 0 24 24"><path d="M12 2.4l7 6.2-7 13-7-13z" fill="#4fd8ff" stroke="#2196c9" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 2.4l3.3 6.2H8.7z" fill="#bdf0ff"/></svg></i><b id="lsGem">0</b><small id="lsGemLbl">جواهر</small></div>
+        <div class="prz"><i><svg viewBox="0 0 24 24"><path d="M12 21.2s-8.2-5.2-8.2-11A4.7 4.7 0 0112 7.2a4.7 4.7 0 018.2 3c0 5.8-8.2 11-8.2 11z" fill="#ff6fae" stroke="#e0367d" stroke-width="1.2" stroke-linejoin="round"/></svg></i><b id="lsHeart">0</b><small id="lsHeartLbl">قلوب</small></div>
       </div>
-      <div class="total">مجموع جوايزك كلها: <b id="lsTotal">0</b></div>
+      <div class="total">كل جوايزك: <b id="lsTotal">0</b></div>
       <button id="nextBtn" class="bigBtn mint">المرحلة الجاية</button>
     </div>
   </section>
 
   <section id="failScreen" class="screen hidden">
     <div class="card">
-      <h2>أوه! خبطنا شوية</h2>
+      <h2>أوبس! اتخبطنا</h2>
       <div class="uniBig"><img src="icon.svg" alt="يونيكورن"></div>
-      <p class="sub">تعالي نجرب المرحلة دي تاني يا منى</p>
-      <button id="retryBtn" class="bigBtn violet">نعيد المرحلة</button>
+      <p class="sub">تعالي نجرّب تاني يا منى</p>
+      <button id="retryBtn" class="bigBtn violet">نجرّب تاني</button>
     </div>
   </section>
 
@@ -145,13 +145,13 @@
     <div class="card">
       <h2>مبرووووووك يا منى!</h2>
       <div class="uniBig"><img src="icon.svg" alt="يونيكورن"></div>
-      <p class="sub">خلصتي الخمس مراحل كلها وانت شاطرة</p>
+      <p class="sub">خلّصتي الخمس مراحل كلها وإنتي شاطرة أوي!</p>
       <div class="rowPrizes">
-        <div class="prz"><i><svg viewBox="0 0 24 24"><path d="M12 2.2l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6L12 17.1 6 20.3l1.3-6.6L2.4 9.1l6.7-.8z" fill="#ffd23f" stroke="#ffb300" stroke-width="1.3" stroke-linejoin="round"/></svg></i><b id="wsStar">0</b><small>نجوم</small></div>
-        <div class="prz"><i><svg viewBox="0 0 24 24"><path d="M12 2.4l7 6.2-7 13-7-13z" fill="#4fd8ff" stroke="#2196c9" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 2.4l3.3 6.2H8.7z" fill="#bdf0ff"/></svg></i><b id="wsGem">0</b><small>جواهر</small></div>
-        <div class="prz"><i><svg viewBox="0 0 24 24"><path d="M12 21.2s-8.2-5.2-8.2-11A4.7 4.7 0 0112 7.2a4.7 4.7 0 018.2 3c0 5.8-8.2 11-8.2 11z" fill="#ff6fae" stroke="#e0367d" stroke-width="1.2" stroke-linejoin="round"/></svg></i><b id="wsHeart">0</b><small>قلوب</small></div>
+        <div class="prz"><i><svg viewBox="0 0 24 24"><path d="M12 2.2l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6L12 17.1 6 20.3l1.3-6.6L2.4 9.1l6.7-.8z" fill="#ffd23f" stroke="#ffb300" stroke-width="1.3" stroke-linejoin="round"/></svg></i><b id="wsStar">0</b><small id="wsStarLbl">نجوم</small></div>
+        <div class="prz"><i><svg viewBox="0 0 24 24"><path d="M12 2.4l7 6.2-7 13-7-13z" fill="#4fd8ff" stroke="#2196c9" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 2.4l3.3 6.2H8.7z" fill="#bdf0ff"/></svg></i><b id="wsGem">0</b><small id="wsGemLbl">جواهر</small></div>
+        <div class="prz"><i><svg viewBox="0 0 24 24"><path d="M12 21.2s-8.2-5.2-8.2-11A4.7 4.7 0 0112 7.2a4.7 4.7 0 018.2 3c0 5.8-8.2 11-8.2 11z" fill="#ff6fae" stroke="#e0367d" stroke-width="1.2" stroke-linejoin="round"/></svg></i><b id="wsHeart">0</b><small id="wsHeartLbl">قلوب</small></div>
       </div>
-      <div class="total">مجموع جوايزك كلها: <b id="wsTotal">0</b></div>
+      <div class="total">كل جوايزك: <b id="wsTotal">0</b></div>
       <button id="againBtn" class="bigBtn">العبي تاني</button>
     </div>
   </section>
@@ -778,7 +778,7 @@ function completeLevel(){
   const lp = game.levelPrizes;
   game.total.star += lp.star; game.total.gem += lp.gem; game.total.heart += lp.heart;
   if(game.level >= MAX_LEVEL){ showWin(); return; }
-  el.lsTitle.textContent = 'المرحلة ' + game.level + ' خلصت';
+  el.lsTitle.textContent = 'خلّصتي المرحلة ' + game.level + '!';
   const praises = ['شاطرة يا منى!','برافو يا منى!','حلو أوي يا منى!','إيه الجمال ده يا منى!','منى بطلة!'];
   el.lsPraise.textContent = pick(praises);
   el.lsEmoji.innerHTML = STAR_BIG;
@@ -786,8 +786,9 @@ function completeLevel(){
   el.lsGem.textContent = lp.gem;
   el.lsHeart.textContent = lp.heart;
   el.lsTotal.textContent = game.total.star + game.total.gem + game.total.heart;
+  prizeLabels('ls', lp.star, lp.gem, lp.heart);
   show(el.levelS);
-  speak('المرحلة خلصت. برافو يا منى');
+  speak('خلّصتي المرحلة. برافو يا منى');
 }
 
 function showWin(){
@@ -800,8 +801,9 @@ function showWin(){
   el.wsGem.textContent = t.gem;
   el.wsHeart.textContent = t.heart;
   el.wsTotal.textContent = t.star + t.gem + t.heart;
+  prizeLabels('ws', t.star, t.gem, t.heart);
   show(el.win);
-  speak('مبرووووووك يا منى. كسبتي كل الجوايز');
+  speak('مبروك يا منى. كسبتي جوايز كتير');
 }
 
 function failLevel(){
@@ -813,6 +815,19 @@ function failLevel(){
 
 /* ---------- HUD ---------- */
 let hudCache = {};
+/* صيغة العدد بالعربي: ٠ نجمة، نجمة واحدة، نجمتين، ٣ نجوم، ١١ نجمة */
+function arCount(n, one, two, few){
+  if(n === 2) return two;
+  if(n >= 3 && n <= 10) return few;
+  return one;
+}
+function prizeLabels(prefix, st, gm, ht){
+  const set=(id,txt)=>{ const e=document.getElementById(id); if(e) e.textContent = txt; };
+  set(prefix+'StarLbl', arCount(st,'نجمة','نجمتين','نجوم'));
+  set(prefix+'GemLbl',  arCount(gm,'جوهرة','جوهرتين','جواهر'));
+  set(prefix+'HeartLbl',arCount(ht,'قلب','قلبين','قلوب'));
+}
+
 function syncHud(force){
   const lv = 'المرحلة ' + game.level + ' من ' + MAX_LEVEL;
   if(force || hudCache.lv !== lv){ el.level.textContent = lv; hudCache.lv = lv; }
@@ -838,7 +853,7 @@ function spawnObstacle(){
   const type = pick(OB_TYPES);
   const w = type === 'fence' ? 58 : type === 'log' ? rand(60,80) : rand(44,64);
   const x = W + 70*S;
-  // ما نرميش عائق فوق جايزة لسه موجودة
+  // عشان ما نرميش عائق فوق جايزة لسه موجودة
   for(const p of game.prizesList){
     if(Math.abs(p.x - x) < 90*S && p.y < h*S + 40*S){ p.x += 120*S; }
   }
