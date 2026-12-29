@@ -778,14 +778,14 @@ function completeLevel(){
   const lp = game.levelPrizes;
   game.total.star += lp.star; game.total.gem += lp.gem; game.total.heart += lp.heart;
   if(game.level >= MAX_LEVEL){ showWin(); return; }
-  el.lsTitle.textContent = 'المرحلة ' + ar(game.level) + ' خلصت';
+  el.lsTitle.textContent = 'المرحلة ' + game.level + ' خلصت';
   const praises = ['شاطرة يا منى!','برافو يا منى!','حلو أوي يا منى!','إيه الجمال ده يا منى!','منى بطلة!'];
   el.lsPraise.textContent = pick(praises);
   el.lsEmoji.innerHTML = STAR_BIG;
-  el.lsStar.textContent = ar(lp.star);
-  el.lsGem.textContent = ar(lp.gem);
-  el.lsHeart.textContent = ar(lp.heart);
-  el.lsTotal.textContent = ar(game.total.star + game.total.gem + game.total.heart);
+  el.lsStar.textContent = lp.star;
+  el.lsGem.textContent = lp.gem;
+  el.lsHeart.textContent = lp.heart;
+  el.lsTotal.textContent = game.total.star + game.total.gem + game.total.heart;
   show(el.levelS);
   speak('المرحلة خلصت. برافو يا منى');
 }
@@ -796,10 +796,10 @@ function showWin(){
   Audio_.winTune();
   spawnConfetti(90);
   const t = game.total;
-  el.wsStar.textContent = ar(t.star);
-  el.wsGem.textContent = ar(t.gem);
-  el.wsHeart.textContent = ar(t.heart);
-  el.wsTotal.textContent = ar(t.star + t.gem + t.heart);
+  el.wsStar.textContent = t.star;
+  el.wsGem.textContent = t.gem;
+  el.wsHeart.textContent = t.heart;
+  el.wsTotal.textContent = t.star + t.gem + t.heart;
   show(el.win);
   speak('مبرووووووك يا منى. كسبتي كل الجوايز');
 }
@@ -814,11 +814,11 @@ function failLevel(){
 /* ---------- HUD ---------- */
 let hudCache = {};
 function syncHud(force){
-  const lv = 'المرحلة ' + ar(game.level) + ' من ' + ar(MAX_LEVEL);
+  const lv = 'المرحلة ' + game.level + ' من ' + MAX_LEVEL;
   if(force || hudCache.lv !== lv){ el.level.textContent = lv; hudCache.lv = lv; }
-  if(force || hudCache.star !== game.levelPrizes.star){ el.cStar.textContent = ar(game.levelPrizes.star); hudCache.star = game.levelPrizes.star; }
-  if(force || hudCache.gem !== game.levelPrizes.gem){ el.cGem.textContent = ar(game.levelPrizes.gem); hudCache.gem = game.levelPrizes.gem; }
-  if(force || hudCache.heart !== game.levelPrizes.heart){ el.cHeart.textContent = ar(game.levelPrizes.heart); hudCache.heart = game.levelPrizes.heart; }
+  if(force || hudCache.star !== game.levelPrizes.star){ el.cStar.textContent = game.levelPrizes.star; hudCache.star = game.levelPrizes.star; }
+  if(force || hudCache.gem !== game.levelPrizes.gem){ el.cGem.textContent = game.levelPrizes.gem; hudCache.gem = game.levelPrizes.gem; }
+  if(force || hudCache.heart !== game.levelPrizes.heart){ el.cHeart.textContent = game.levelPrizes.heart; hudCache.heart = game.levelPrizes.heart; }
   if(force || hudCache.lives !== game.lives){
     let s = '';
     for(let i=0;i<Math.max(3,game.lives);i++) s += `<span class="${i < game.lives ? '' : 'dead'}">${HEART_SVG}</span>`;
