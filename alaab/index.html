@@ -59,6 +59,7 @@ button{font-family:inherit;cursor:pointer}
       <a class="gbtn" href="../mona-unicorn/" style="display:block;text-decoration:none;background:#7b5cff">🦄 مني واليونيكورن<small>لعبة الجري والجوايز — ٥ مراحل</small></a>
         <a class="gbtn" href="../sonic-hossam/" style="display:block;text-decoration:none;background:#1f6fe0">🦔 حسام وسونيك<small>لعبة الجري والجوايز — ٥ مراحل</small></a>
       <button class="gbtn" id="gb">🃏 حسام ومني<small>لعبة الكروت</small></button>
+      <button class="gbtn" id="gd">🐾 مين صوته كده؟<small>اسمعوا واختاروا الحيوان — ٢٠ حيوان</small></button>
     </div>
   </section>
 
@@ -219,7 +220,24 @@ function start2(){
 
 /* ===== sound quiz ===== */
 let q3n,q3score,q3lock;
-const order=['🐱','🐶','🐰','🐘','🐸','🐵','🐔','🐟'];
+const animals20=[
+ {k:'cat',e:'🐱',n:'قطة'},{k:'dog',e:'🐶',n:'كلب'},{k:'cow',e:'🐮',n:'بقرة'},{k:'sheep',e:'🐑',n:'خروف'},
+ {k:'horse',e:'🐴',n:'حصان'},{k:'lion',e:'🦁',n:'أسد'},{k:'tiger',e:'🐯',n:'نمر'},{k:'elephant',e:'🐘',n:'فيل'},
+ {k:'frog',e:'🐸',n:'ضفدع'},{k:'rooster',e:'🐓',n:'ديك'},{k:'duck',e:'🦆',n:'بطة'},{k:'wolf',e:'🐺',n:'ديب'},
+ {k:'owl',e:'🦉',n:'بومة'},{k:'bird',e:'🐦',n:'عصفور'},{k:'bee',e:'🐝',n:'نحلة'},{k:'pig',e:'🐷',n:'خنزير'},
+ {k:'mouse',e:'🐭',n:'فأر'},{k:'monkey',e:'🐵',n:'قرد'},{k:'donkey',e:'🫏',n:'حمار'},{k:'camel',e:'🐪',n:'جمل'}
+];
+const order=animals20.map(a=>a.e);
+function byEmoji(e){for(const a of animals20){if(a.e===e)return a}return animals20[0]}
+let sndCur=null,q3target=null;
+function playAnimal(k){
+  try{
+    if(sndCur){try{sndCur.pause();sndCur.currentTime=0}catch(e){}}
+    sndCur=new Audio('snd/'+k+'.mp3');
+    sndCur.volume=1;
+    sndCur.play().catch(()=>{});
+  }catch(e){}
+}
 function start3(){
   hush();q3score=0;q3n=0;q3lock=false;
   $('cd').textContent='صح: ٠';
@@ -227,28 +245,32 @@ function start3(){
   next3();
 }
 function next3(){
-  if(q3n>=8){
-    $('md').textContent='🎉 خلصتوا اللعبة! صح '+toAr(q3score)+' من ٨';
-    playSeq(['c07','jingle']);$('grd').innerHTML='';return
+  if(q3n>=10){
+    $('md').textContent='🎉 خلصتوا اللعبة! صح '+toAr(q3score)+' من ١٠';
+    playSeq(['c07','jingle']);$('grd').innerHTML='';q3target=null;return
   }
   const target=order[Math.floor(Math.random()*order.length)];
+  q3target=target;
   const opts=shuffle([target,...shuffle(order.filter(a=>a!==target)).slice(0,3)]);
   $('md').textContent='اسمعوا الصوت واختاروا';
+  $('md').onclick=()=>{ if(q3target) playAnimal(byEmoji(q3target).k) };
   $('grd').innerHTML='';
-  opts.forEach(a=>{
-    const b=document.createElement('button');b.className='opt';b.textContent=a;
+  opts.forEach(e=>{
+    const a=byEmoji(e);
+    const b=document.createElement('button');b.className='opt';
+    b.innerHTML='<span style="font-size:2.1rem;line-height:1.1;display:block">'+a.e+'</span><small style="font-size:.9rem;font-weight:800;opacity:.75">'+a.n+'</small>';
     b.onclick=()=>{
       if(q3lock)return;
-      if(a===target){
-        q3lock=true;b.classList.add('right');tone([784,1047]);play('c05');
+      if(e===target){
+        q3lock=true;b.classList.add('right');playAnimal(a.k);tone([784,1047]);play('c05');
         q3score++;$('cd').textContent='صح: '+toAr(q3score);
-        q3n++;setTimeout(()=>{q3lock=false;next3()},900)
+        q3n++;setTimeout(()=>{q3lock=false;next3()},1600)
       }else{
         tone([300,220]);play('c06');b.style.opacity=.4;setTimeout(()=>b.style.opacity=1,600)
       }
     };
     $('grd').appendChild(b)})
-  setTimeout(()=>play(voices[target]),900);
+  setTimeout(()=>playAnimal(byEmoji(target).k),900);
 }
 
 
@@ -331,6 +353,7 @@ $('ga').onclick=()=>{show('sa');memA()};
 $('ge').onclick=()=>{show('se');$('hpic').src=AV.h;startSolo()};
 $('gf').onclick=()=>{show('sf');$('mpic').src=AV.m;startMona()};
 $('gb').onclick=()=>{show('sb');memB()};
+  $('gd').onclick=()=>{show('sd');start3()};
 $('ba').onclick=$('bb').onclick=$('bc').onclick=$('bd').onclick=$('be').onclick=$('bf').onclick=()=>{hush();show('home')};
 $('rf').onclick=startMona;
 $('re').onclick=startSolo;
