@@ -52,7 +52,6 @@ for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);o[k]=URL.createObjectURL(new
 const $=id=>document.getElementById(id);
 let cur=null, stars=0, qi=0, q=null, lock=false, order=[];
 const TOTAL=10;
-function ar(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])}
 function hush(){try{if(cur){cur.onended=null;cur.pause();cur.currentTime=0}}catch(e){}}
 function play(k){try{hush();cur=new Audio(A[k]);cur.play().catch(()=>{})}catch(e){}}
 function jingle(){try{const ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume();
@@ -64,7 +63,7 @@ function newRound(){stars=0;qi=0;order=shuffle(ANIMALS.slice());$('cnt').textCon
 function next(){
   if(qi>=TOTAL){
     $('grid').innerHTML='';$('say').style.display='none';
-    $('msg').textContent='خلصتي يا بيان! معاك '+ar(stars)+' نجمة 🌟';
+    $('msg').textContent='خلصتي يا بيان! معاك '+stars+' نجمة 🌟';
     $('again').style.display='inline-block';q=null;document.body.dataset.q='';return;
   }
   qi++;
